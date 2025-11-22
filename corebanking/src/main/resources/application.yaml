@@ -1,3 +1,25 @@
 spring:
   application:
     name: corebanking
+  datasource:
+    url: jdbc:postgresql://localhost:5432/corebanking
+    username: bankuser
+    password: Password123!
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update   # pour dev; en prod utiliser 'validate' ou géré par Flyway
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+server:
+  port: 8080
+

@@ -1,0 +1,58 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://banking.com/core/soap"
+           targetNamespace="http://banking.com/core/soap"
+           elementFormDefault="qualified">
+
+    <xs:element name="depositRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="iban" type="xs:string"/>
+                <xs:element name="amount" type="xs:decimal"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="depositResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="newBalance" type="xs:decimal"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="withdrawRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="iban" type="xs:string"/>
+                <xs:element name="amount" type="xs:decimal"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="withdrawResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="newBalance" type="xs:decimal"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="transferRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="fromIban" type="xs:string"/>
+                <xs:element name="toIban" type="xs:string"/>
+                <xs:element name="amount" type="xs:decimal"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="transferResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="status" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

@@ -1,2 +1,551 @@
 # UBank
 UBank  -  A modular banking solution combining legacy COBOL batch/online components with a Spring Boot microservice layer. The backend exposes secure REST endpoints for account operations, transactions, ledger updates, and reporting.
+
+# 🏦 Hybrid REST/SOAP Banking System
+
+A professional banking application implementing both REST and SOAP architectures for different use cases.
+
+## 📋 Table of Contents
+
+- [Architecture Overview](#architecture-overview)
+- [Technologies Used](#technologies-used)
+- [Project Structure](#project-structure)
+- [Features](#features)
+- [Installation & Setup](#installation--setup)
+- [API Documentation](#api-documentation)
+- [Testing](#testing)
+- [Design Decisions](#design-decisions)
+
+---
+
+## 🏗️ Architecture Overview
+
+This project implements a **hybrid architecture** combining REST and SOAP:
+
+```
+┌─────────────────────────────────────────────────┐
+│            Client Applications                  │
+│  (Web, Mobile, Legacy Systems, ERP)             │
+└───────────────┬─────────────────┬───────────────┘
+                │                 │
+        ┌───────▼────────┐ ┌──────▼─────────┐
+        │  REST API      │ │   SOAP API     │
+        │ (CRUD ops)     │ │ (Transactions) │
+        └───────┬────────┘ └─────┬──────────┘
+                │                │
+                └────────────────┘
+                        │
+                ┌───────▼────────┐
+                │ Service Layer  │
+                │(Business Logic)│
+                └───────┬────────┘
+                        │
+                ┌───────▼────────┐
+                │  Data Layer    │
+                │ (JPA/Hibernate)│
+                └───────┬────────┘
+                        │
+                ┌───────▼────────┐
+                │    Database    │
+                └────────────────┘
+```
+
+### Why Hybrid?
+
+- **REST** → Modern, simple CRUD operations (Accounts, Customers, Cards, Branches)
+- **SOAP** → Secure, transactional operations (Deposit, Withdraw, Transfer)
+
+---
+
+## 🛠️ Technologies Used
+
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| Java       |    21+  | Core language |
+| Spring Boot| 3.x    | Framework |
+| Spring Web | - | REST API |
+| Spring Web Services | - | SOAP API |
+| Spring Data JPA | - | Data persistence |
+| Hibernate | - | ORM |
+| MySQL/PostgreSQL | - | Database |
+| WSDL4J | - | SOAP WSDL generation |
+| Maven | - | Build tool |
+| JUnit 5 | - | Testing |
+| Mockito | - | Mocking framework |
+
+---
+
+## 📁 Project Structure
+
+```
+src/main/java/com/banking/core/
+├── controller/              # REST Controllers
+│   ├── AccountController.java
+│   ├── CustomerController.java
+│   ├── CardController.java
+│   └── BankBranchController.java
+├── soap/                    # SOAP Layer
+│   ├── WebServiceConfig.java
+│   ├── TransactionEndpoint.java
+│   └── model/              # JAXB Generated Classes
+├── service/                 # Business Logic (Shared)
+│   ├── IAccountService.java
+│   ├── ICustomerService.java
+│   ├── ICardService.java
+│   ├── IBankBranchService.java
+│   └── impl/
+│       ├── AccountServiceImpl.java
+│       ├── CustomerServiceImpl.java
+│       ├── CardServiceImpl.java
+│       └── BankBranchServiceImpl.java
+├── repository/              # Data Access Layer
+│   ├── AccountRepository.java
+│   ├── CustomerRepository.java
+│   ├── CardRepository.java
+│   └── BankBranchRepository.java
+├── entity/                  # JPA Entities
+│   ├── Account.java
+│   ├── Customer.java
+│   ├── Card.java
+│   ├── BankBranch.java
+│   └── Transaction.java
+└── enums/
+    └── TransactionType.java
+
+src/main/resources/
+├── xsd/
+│   └── transactions.xsd     # SOAP Schema Definition
+└── application.properties
+
+src/test/java/
+└── com/banking/core/
+    └── service/
+        └── AccountServiceTest.java
+```
+
+---
+
+## ✨ Features
+
+### REST API (CRUD Operations)
+
+#### Accounts
+- Create account
+- Get account by IBAN
+- Update account
+- Delete account
+- Get accounts by customer
+
+#### Customers
+- Create customer
+- Get customer by ID
+- Update customer
+- Delete customer
+- Find customer by email
+
+#### Cards
+- Create card
+- Get card by number
+- Update card
+- Delete card
+- Get cards by account
+
+#### Bank Branches
+- Create branch
+- Get branch by code
+- Update branch
+- Delete branch
+- List all branches
+
+### SOAP API (Financial Transactions)
+
+- **Deposit**: Add money to account
+- **Withdraw**: Remove money from account
+- **Transfer**: Move money between accounts
+
+---
+
+## 🚀 Installation & Setup
+
+### Prerequisites
+
+- Java 21 or higher
+- Maven 3.6+
+- MySQL/PostgreSQL
+- Your favorite IDE (IntelliJ IDEA, Eclipse, VS Code)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/yourusername/banking-system.git
+cd banking-system
+```
+
+### 2. Configure Database
+
+Edit `src/main/resources/application.properties`:
+
+```properties
+# Database Configuration
+spring.datasource.url=jdbc:mysql://localhost:3306/banking_db
+spring.datasource.username=your_username
+spring.datasource.password=your_password
+
+# JPA/Hibernate
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL8Dialect
+
+# SOAP Configuration
+spring.ws.path=/ws
+```
+
+### 3. Build the Project
+
+```bash
+mvn clean install
+```
+
+### 4. Run the Application
+
+```bash
+mvn spring-boot:run
+```
+
+Or run from your IDE:
+- Main class: `com.banking.core.BankingApplication`
+
+The application will start on: `http://localhost:8080`
+
+---
+
+## 📖 API Documentation
+
+### REST Endpoints
+
+#### Base URL: `http://localhost:8080/api`
+
+#### Accounts
+
+```http
+# Create Account
+POST /accounts
+Content-Type: application/json
+
+{
+  "customerId": 1,
+  "iban": "TN5912345678901234567890",
+  "balance": 1000.00,
+  "currency": "TND"
+}
+
+# Get Account
+GET /accounts/{iban}
+
+# Update Account
+PUT /accounts/{iban}
+
+# Delete Account
+DELETE /accounts/{iban}
+
+# Get Customer Accounts
+GET /accounts/customer/{customerId}
+```
+
+#### Customers
+
+```http
+# Create Customer
+POST /customers
+Content-Type: application/json
+
+{
+  "firstName": "Ahmed",
+  "lastName": "Ben Salem",
+  "email": "ahmed.bensalem@example.com",
+  "phone": "+216 20 123 456",
+  "address": "Tunis, Tunisia"
+}
+
+# Get Customer
+GET /customers/{id}
+
+# Update Customer
+PUT /customers/{id}
+
+# Delete Customer
+DELETE /customers/{id}
+
+# Find by Email
+GET /customers/email/{email}
+```
+
+#### Cards
+
+```http
+# Create Card
+POST /cards
+Content-Type: application/json
+
+{
+  "accountId": 1,
+  "cardNumber": "1234567890123456",
+  "cardType": "DEBIT",
+  "expiryDate": "2027-12-31",
+  "cvv": "123"
+}
+
+# Get Card
+GET /cards/{cardNumber}
+
+# Get Cards by Account
+GET /cards/account/{accountId}
+```
+
+#### Bank Branches
+
+```http
+# Create Branch
+POST /branches
+Content-Type: application/json
+
+{
+  "branchCode": "TUN001",
+  "branchName": "Main Branch Tunis",
+  "address": "Avenue Habib Bourguiba, Tunis",
+  "phone": "+216 71 123 456"
+}
+
+# Get Branch
+GET /branches/{branchCode}
+
+# List All Branches
+GET /branches
+```
+
+---
+
+### SOAP Endpoints
+
+#### WSDL URL
+```
+http://localhost:8080/ws/transactions.wsdl
+```
+
+#### Endpoint
+```
+http://localhost:8080/ws
+```
+
+#### Example Requests
+
+##### Deposit Money
+
+```xml
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" 
+                  xmlns:soap="http://banking.com/core/soap">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <soap:depositRequest>
+         <soap:iban>TN5912345678901234567890</soap:iban>
+         <soap:amount>500.00</soap:amount>
+      </soap:depositRequest>
+   </soapenv:Body>
+</soapenv:Envelope>
+```
+
+##### Withdraw Money
+
+```xml
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" 
+                  xmlns:soap="http://banking.com/core/soap">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <soap:withdrawRequest>
+         <soap:iban>TN5912345678901234567890</soap:iban>
+         <soap:amount>200.00</soap:amount>
+      </soap:withdrawRequest>
+   </soapenv:Body>
+</soapenv:Envelope>
+```
+
+##### Transfer Money
+
+```xml
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" 
+                  xmlns:soap="http://banking.com/core/soap">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <soap:transferRequest>
+         <soap:fromIban>TN5912345678901234567890</soap:fromIban>
+         <soap:toIban>TN5998765432109876543210</soap:toIban>
+         <soap:amount>300.00</soap:amount>
+      </soap:transferRequest>
+   </soapenv:Body>
+</soapenv:Envelope>
+```
+
+---
+
+## 🧪 Testing
+
+### Run All Tests
+
+```bash
+mvn test
+```
+
+### Run Specific Test
+
+```bash
+mvn test -Dtest=AccountServiceTest
+```
+
+### Test Coverage
+
+The project includes unit tests for:
+- Service layer (business logic)
+- Repository layer (data access)
+- Controller layer (REST endpoints)
+- SOAP endpoints
+
+### Manual Testing
+
+#### Using cURL (REST)
+
+```bash
+# Create account
+curl -X POST http://localhost:8080/api/accounts \
+  -H "Content-Type: application/json" \
+  -d '{"customerId":1,"iban":"TN5912345678901234567890","balance":1000.00,"currency":"TND"}'
+
+# Get account
+curl http://localhost:8080/api/accounts/TN5912345678901234567890
+```
+
+#### Using SoapUI or Postman (SOAP)
+
+1. Import WSDL: `http://localhost:8080/ws/transactions.wsdl`
+2. Create requests from the imported operations
+3. Execute deposit/withdraw/transfer operations
+
+---
+
+## 🎯 Design Decisions
+
+### Why REST for CRUD?
+
+- **Simplicity**: Easy to implement and consume
+- **Stateless**: No session management needed
+- **JSON**: Lightweight, human-readable format
+- **Modern**: Best fit for web/mobile applications
+- **Cacheable**: HTTP caching mechanisms
+
+### Why SOAP for Transactions?
+
+- **Security**: WS-Security standards for banking operations
+- **Atomicity**: Built-in transaction support
+- **Contract-first**: WSDL provides strict contract
+- **Legacy compatibility**: Integrates with old banking systems (ERP, core banking)
+- **Reliability**: Message-level reliability and error handling
+- **Audit trail**: XML messages are easily logged and tracked
+
+### Shared Service Layer
+
+```
+REST Controllers  ────┐
+                      ├──→  Service Layer  ───→  Repository  ───→  Database
+SOAP Endpoints   ─────┘
+```
+
+**Benefits:**
+- **DRY Principle**: No code duplication
+- **Single source of truth**: Business logic in one place
+- **Easy maintenance**: Changes apply to both APIs
+- **Consistent behavior**: Same validation and processing
+- **Easier testing**: Test once, valid for both interfaces
+
+### Transaction Management
+
+All financial operations use `@Transactional` annotation to ensure:
+- **Atomicity**: All-or-nothing execution
+- **Consistency**: Database remains in valid state
+- **Isolation**: Concurrent transactions don't interfere
+- **Durability**: Committed changes are permanent
+
+---
+
+## 📊 Database Schema
+
+```sql
+Customer (1) ──< (N) Account (1) ──< (N) Card
+                        │
+                        └──< (N) Transaction
+                        
+BankBranch (1) ──< (N) Account
+```
+
+---
+
+## 🔒 Security Considerations
+
+### Implemented
+- Input validation
+- Transaction atomicity
+- Error handling
+
+### Recommended Additions
+- Spring Security (JWT/OAuth2)
+- Rate limiting
+- SSL/TLS encryption
+- WS-Security for SOAP
+- Database encryption
+- Audit logging
+
+---
+
+## 🚦 Future Enhancements
+
+- [ ] Add authentication & authorization
+- [ ] Implement rate limiting
+- [ ] Add API versioning
+- [ ] Create Swagger/OpenAPI documentation
+- [ ] Add pagination for list endpoints
+- [ ] Implement caching (Redis)
+- [ ] Add monitoring (Prometheus, Grafana)
+- [ ] Implement message queues (RabbitMQ/Kafka)
+- [ ] Add Docker support
+- [ ] CI/CD pipeline
+- [ ] Add more transaction types (loan, interest calculation)
+
+---
+
+## 👥 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+
+---
+
+## 📧 Contact
+
+Oussama Zribi - oussama2101@gmail.com
+
+Project Link: [https://github.com/zoussama/UBank](https://github.com/zoussama/UBank)
+
+---
+
+## 🙏 Acknowledgments
+
+- Spring Boot Documentation
+- SOAP Web Services Best Practices
+- RESTful API Design Guidelines
+- Banking System Architecture Patterns
+
+---
+
+**Made with ❤️ for educational purposes**

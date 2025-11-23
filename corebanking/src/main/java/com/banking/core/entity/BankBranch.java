@@ -21,16 +21,16 @@ public class BankBranch {
     private Long id;
 
     @Column(nullable = false, unique = true)
-    private String branchCode; // TODO: branch code
+    private String branchCode;
 
     @Column(nullable = false)
-    private String name; // TODO: branch name
+    private String name;
 
     @Column(nullable = false)
-    private String address; // TODO: branch address
+    private String address;
 
     @Column(nullable = false, updatable = false)
-    @CreationTimestamp // TODO: annotation to auto-set createdAt
+    @CreationTimestamp
     private OffsetDateTime createdAt;
 
     @OneToMany(mappedBy = "branch", cascade = CascadeType.ALL)

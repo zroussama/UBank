@@ -31,6 +31,8 @@ public class CardService implements ICardService {
                 .account(account)
                 .cardNumber(cardNumber)
                 .cardType(cardType)
+                .expiryDate(java.time.LocalDate.now().plusYears(3))
+                .cvv("123")
                 .build();
         return cardRepository.save(card);
     }

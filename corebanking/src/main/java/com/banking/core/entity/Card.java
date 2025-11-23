@@ -32,8 +32,8 @@ public class Card {
     private String cvv;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 10)
-    private CardType type;
+    @Column(name = "card_type", nullable = false, length = 10)
+    private CardType cardType;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "account_id", nullable = false)

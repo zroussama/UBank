@@ -16,61 +16,61 @@ import static org.assertj.core.api.Assertions.assertThat;
 @ActiveProfiles("test")
 public class DomainExpansionTest {
 
-    @Autowired
-    private CustomerRepository customerRepository;
+        @Autowired
+        private CustomerRepository customerRepository;
 
-    @Autowired
-    private AccountRepository accountRepository;
+        @Autowired
+        private AccountRepository accountRepository;
 
-    @Autowired
-    private BankBranchRepository bankBranchRepository;
+        @Autowired
+        private BankBranchRepository bankBranchRepository;
 
-    @Autowired
-    private CardRepository cardRepository;
+        @Autowired
+        private CardRepository cardRepository;
 
-    @Test
-    public void testDomainExpansion() {
-        // Create Branch
-        BankBranch branch = BankBranch.builder()
-                .branchCode("BR001")
-                .name("Main Branch")
-                .address("123 Main St")
-                .build();
-        branch = bankBranchRepository.save(branch);
-        assertThat(branch.getId()).isNotNull();
+        @Test
+        public void testDomainExpansion() {
+                // Create Branch
+                BankBranch branch = BankBranch.builder()
+                                .branchCode("BR001")
+                                .name("Main Branch")
+                                .address("123 Main St")
+                                .build();
+                branch = bankBranchRepository.save(branch);
+                assertThat(branch.getId()).isNotNull();
 
-        // Create Customer
-        Customer customer = Customer.builder()
-                .firstName("Jane")
-                .lastName("Doe")
-                .email("jane.doe@example.com")
-                .build();
-        customer = customerRepository.save(customer);
+                // Create Customer
+                Customer customer = Customer.builder()
+                                .firstName("Jane")
+                                .lastName("Doe")
+                                .email("jane.doe@example.com")
+                                .build();
+                customer = customerRepository.save(customer);
 
-        // Create Account linked to Branch
-        Account account = Account.builder()
-                .iban("FR761234567890123456789012346")
-                .balance(BigDecimal.ZERO)
-                .currency("EUR")
-                .customer(customer)
-                .branch(branch)
-                .build();
-        account = accountRepository.save(account);
+                // Create Account linked to Branch
+                Account account = Account.builder()
+                                .iban("FR761234567890123456789012346")
+                                .balance(BigDecimal.ZERO)
+                                .currency("EUR")
+                                .customer(customer)
+                                .branch(branch)
+                                .build();
+                account = accountRepository.save(account);
 
-        assertThat(account.getId()).isNotNull();
-        assertThat(account.getBranch()).isEqualTo(branch);
+                assertThat(account.getId()).isNotNull();
+                assertThat(account.getBranch()).isEqualTo(branch);
 
-        // Create Card linked to Account
-        Card card = Card.builder()
-                .cardNumber("1234567890123456")
-                .expiryDate(LocalDate.of(2025, 12, 31))
-                .cvv("123")
-                .type(CardType.DEBIT)
-                .account(account)
-                .build();
-        card = cardRepository.save(card);
+                // Create Card linked to Account
+                Card card = Card.builder()
+                                .cardNumber("1234567890123456")
+                                .expiryDate(LocalDate.of(2025, 12, 31))
+                                .cvv("123")
+                                .cardType(CardType.DEBIT)
+                                .account(account)
+                                .build();
+                card = cardRepository.save(card);
 
-        assertThat(card.getId()).isNotNull();
-        assertThat(card.getAccount()).isEqualTo(account);
-    }
+                assertThat(card.getId()).isNotNull();
+                assertThat(card.getAccount()).isEqualTo(account);
+        }
 }

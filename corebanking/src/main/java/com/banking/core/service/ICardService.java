@@ -1,14 +1,28 @@
 package com.banking.core.service;
 
+import com.banking.core.dto.CardApplicationDto;
+import com.banking.core.dto.CardLimitUpdateDto;
 import com.banking.core.entity.Card;
-import com.banking.core.entity.CardType;
+import com.banking.core.entity.CardStatus;
 
 import java.util.List;
 
 public interface ICardService {
-    Card createCard(Long accountId, String cardNumber, CardType cardType);
+    Card issueCard(CardApplicationDto applicationDto);
 
-    Card getCard(String cardNumber);
+    Card activateCard(Long cardId, String pin);
 
-    List<Card> getCardsByAccount(Long accountId);
+    Card freezeCard(Long cardId);
+
+    Card unfreezeCard(Long cardId);
+
+    Card updateLimits(Long cardId, CardLimitUpdateDto limitDto);
+
+    Card getCardDetails(Long cardId);
+
+    List<Card> getCustomerCards(Long customerId);
+
+    void changePin(Long cardId, String oldPin, String newPin);
+
+    Card replaceCard(Long cardId, String reason);
 }

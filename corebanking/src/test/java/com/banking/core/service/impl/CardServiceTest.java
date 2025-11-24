@@ -1,22 +1,19 @@
 package com.banking.core.service.impl;
 
-import com.banking.core.entity.Account;
-import com.banking.core.entity.Card;
-import com.banking.core.entity.CardType;
-import com.banking.core.entity.Customer;
+import com.banking.core.dto.CardApplicationDto;
+import com.banking.core.entity.*;
 import com.banking.core.repository.AccountRepository;
 import com.banking.core.repository.CardRepository;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.Arrays;
-import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -32,140 +29,79 @@ class CardServiceTest {
     @Mock
     private AccountRepository accountRepository;
 
+    @Mock
+    private PasswordEncoder passwordEncoder;
+
     @InjectMocks
     private CardService cardService;
 
-    private Card testCard;
     private Account testAccount;
+    private Card testCard;
 
     @BeforeEach
     void setUp() {
-        Customer customer = Customer.builder()
-                .firstName("Test")
-                .lastName("User")
-                .email("test@example.com")
-                .build();
-        customer.setId(1L);
-
         testAccount = Account.builder()
-                .customer(customer)
-                .iban("TN5912345678901234567890")
-                .balance(BigDecimal.valueOf(1000))
-                .currency("TND")
+                .id(1L)
+                .status(AccountStatus.ACTIVE)
                 .build();
-        testAccount.setId(1L);
 
         testCard = Card.builder()
+                .id(1L)
                 .account(testAccount)
-                .cardNumber("1234567890123456")
-                .cardType(CardType.DEBIT)
-                .expiryDate(LocalDate.now().plusYears(3))
-                .cvv("123")
+                .cardNumber("4000000000000000")
+                .status(CardStatus.ACTIVE)
+                .pin("encodedPin")
                 .build();
-        testCard.setId(1L);
     }
 
     @Test
-    void createCard_Success() {
+    @DisplayName("Issue card - success")
+    void issueCard_Success() {
         // Arrange
+        CardApplicationDto dto = new CardApplicationDto();
+        dto.setAccountId(1L);
+        dto.setCardType(CardType.DEBIT_CLASSIC);
+        dto.setPin("1234");
+
         when(accountRepository.findById(1L)).thenReturn(Optional.of(testAccount));
-        when(cardRepository.findByCardNumber("1234567890123456")).thenReturn(Optional.empty());
+        when(passwordEncoder.encode("1234")).thenReturn("encodedPin");
+        when(cardRepository.save(any(Card.class))).thenAnswer(i -> i.getArgument(0));
+
+        // Act
+        Card card = cardService.issueCard(dto);
+
+        // Assert
+        assertNotNull(card);
+        assertEquals(CardStatus.ACTIVE, card.getStatus());
+        assertEquals(new BigDecimal("2000"), card.getDailyWithdrawalLimit());
+    }
+
+    @Test
+    @DisplayName("Freeze card - success")
+    void freezeCard_Success() {
+        // Arrange
+        when(cardRepository.findById(1L)).thenReturn(Optional.of(testCard));
         when(cardRepository.save(any(Card.class))).thenReturn(testCard);
 
         // Act
-        Card result = cardService.createCard(1L, "1234567890123456", CardType.DEBIT);
+        Card card = cardService.freezeCard(1L);
 
         // Assert
-        assertNotNull(result);
-        assertEquals("1234567890123456", result.getCardNumber());
-        assertEquals(CardType.DEBIT, result.getCardType());
-        verify(cardRepository, times(1)).save(any(Card.class));
+        assertEquals(CardStatus.FROZEN, card.getStatus());
     }
 
     @Test
-    void createCard_AccountNotFound_ThrowsException() {
+    @DisplayName("Change PIN - success")
+    void changePin_Success() {
         // Arrange
-        when(accountRepository.findById(999L)).thenReturn(Optional.empty());
-
-        // Act & Assert
-        RuntimeException exception = assertThrows(RuntimeException.class, () -> {
-            cardService.createCard(999L, "1234567890123456", CardType.DEBIT);
-        });
-        assertTrue(exception.getMessage().contains("not found"));
-        verify(cardRepository, never()).save(any(Card.class));
-    }
-
-    @Test
-    void createCard_DuplicateCardNumber_ThrowsException() {
-        // Arrange
-        when(accountRepository.findById(1L)).thenReturn(Optional.of(testAccount));
-        when(cardRepository.findByCardNumber("1234567890123456")).thenReturn(Optional.of(testCard));
-
-        // Act & Assert
-        RuntimeException exception = assertThrows(RuntimeException.class, () -> {
-            cardService.createCard(1L, "1234567890123456", CardType.DEBIT);
-        });
-        assertTrue(exception.getMessage().contains("already exists"));
-        verify(cardRepository, never()).save(any(Card.class));
-    }
-
-    @Test
-    void getCard_Found() {
-        // Arrange
-        when(cardRepository.findByCardNumber("1234567890123456")).thenReturn(Optional.of(testCard));
+        when(cardRepository.findById(1L)).thenReturn(Optional.of(testCard));
+        when(passwordEncoder.matches("1234", "encodedPin")).thenReturn(true);
+        when(passwordEncoder.encode("5678")).thenReturn("newEncodedPin");
 
         // Act
-        Card result = cardService.getCard("1234567890123456");
+        cardService.changePin(1L, "1234", "5678");
 
         // Assert
-        assertNotNull(result);
-        assertEquals("1234567890123456", result.getCardNumber());
-        assertEquals(CardType.DEBIT, result.getCardType());
-    }
-
-    @Test
-    void getCard_NotFound_ThrowsException() {
-        // Arrange
-        when(cardRepository.findByCardNumber("9999999999999999")).thenReturn(Optional.empty());
-
-        // Act & Assert
-        RuntimeException exception = assertThrows(RuntimeException.class, () -> {
-            cardService.getCard("9999999999999999");
-        });
-        assertTrue(exception.getMessage().contains("not found"));
-    }
-
-    @Test
-    void getCardsByAccount_Success() {
-        // Arrange
-        Card card2 = Card.builder()
-                .account(testAccount)
-                .cardNumber("9876543210987654")
-                .cardType(CardType.CREDIT)
-                .expiryDate(LocalDate.now().plusYears(2))
-                .cvv("456")
-                .build();
-        when(cardRepository.findByAccountId(1L)).thenReturn(Arrays.asList(testCard, card2));
-
-        // Act
-        List<Card> results = cardService.getCardsByAccount(1L);
-
-        // Assert
-        assertNotNull(results);
-        assertEquals(2, results.size());
-        verify(cardRepository, times(1)).findByAccountId(1L);
-    }
-
-    @Test
-    void getCardsByAccount_EmptyList() {
-        // Arrange
-        when(cardRepository.findByAccountId(999L)).thenReturn(Arrays.asList());
-
-        // Act
-        List<Card> results = cardService.getCardsByAccount(999L);
-
-        // Assert
-        assertNotNull(results);
-        assertTrue(results.isEmpty());
+        verify(cardRepository).save(any(Card.class));
     }
 }

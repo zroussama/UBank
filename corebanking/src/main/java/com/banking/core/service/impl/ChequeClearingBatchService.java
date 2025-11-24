@@ -1,6 +1,6 @@
 package com.banking.core.service.impl;
 
-import com.banking.core.entity.ChequeStatus;
+// import com.banking.core.entity.ChequeStatus;
 import com.banking.core.entity.ChequeTransaction;
 import com.banking.core.service.IChequeTransactionService;
 import lombok.RequiredArgsConstructor;

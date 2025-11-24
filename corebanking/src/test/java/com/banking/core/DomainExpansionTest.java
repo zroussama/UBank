@@ -65,7 +65,9 @@ public class DomainExpansionTest {
                                 .cardNumber("1234567890123456")
                                 .expiryDate(LocalDate.of(2025, 12, 31))
                                 .cvv("123")
-                                .cardType(CardType.DEBIT)
+                                .pin("1234")
+                                .status(CardStatus.ACTIVE)
+                                .cardType(CardType.DEBIT_CLASSIC)
                                 .account(account)
                                 .build();
                 card = cardRepository.save(card);

@@ -26,154 +26,158 @@ import static org.mockito.Mockito.*;
 @DisplayName("Transfer Service Tests")
 class TransferServiceTest {
 
-    @Mock
-    private IAccountService accountService;
+        @Mock
+        private IAccountService accountService;
 
-    @Mock
-    private IBusinessRuleService businessRuleService;
+        @Mock
+        private IBusinessRuleService businessRuleService;
 
-    @Mock
-    private FXService fxService;
+        @Mock
+        private FXService fxService;
 
-    @Mock
-    private AccountRepository accountRepository;
+        @Mock
+        private AccountRepository accountRepository;
 
-    @Mock
-    private InterbankTransferRepository interbankTransferRepository;
+        @Mock
+        private InterbankTransferRepository interbankTransferRepository;
 
-    @InjectMocks
-    private TransferService transferService;
+        @InjectMocks
+        private TransferService transferService;
 
-    private Account fromAccount;
-    private Account toAccount;
+        private Account fromAccount;
+        private Account toAccount;
 
-    @BeforeEach
-    void setUp() {
-        fromAccount = Account.builder()
-                .id(1L)
-                .iban("TN5912345678901234567890")
-                .balance(new BigDecimal("5000.00"))
-                .currency("TND")
-                .status(AccountStatus.ACTIVE)
-                .build();
+        @BeforeEach
+        void setUp() {
+                fromAccount = Account.builder()
+                                .id(1L)
+                                .iban("TN5912345678901234567890")
+                                .balance(new BigDecimal("5000.00"))
+                                .currency("TND")
+                                .status(AccountStatus.ACTIVE)
+                                .build();
 
-        toAccount = Account.builder()
-                .id(2L)
-                .iban("TN5998765432109876543210")
-                .balance(new BigDecimal("1000.00"))
-                .currency("TND")
-                .status(AccountStatus.ACTIVE)
-                .build();
-    }
+                toAccount = Account.builder()
+                                .id(2L)
+                                .iban("TN5998765432109876543210")
+                                .balance(new BigDecimal("1000.00"))
+                                .currency("TND")
+                                .status(AccountStatus.ACTIVE)
+                                .build();
+        }
 
-    @Test
-    @DisplayName("Same bank transfer - successful")
-    void transferSameBank_ValidTransfer_Success() {
-        doNothing().when(accountService).transfer(anyString(), anyString(), any(BigDecimal.class));
+        @Test
+        @DisplayName("Same bank transfer - successful")
+        void transferSameBank_ValidTransfer_Success() {
+                doNothing().when(accountService).transfer(anyString(), anyString(), any(BigDecimal.class));
 
-        assertDoesNotThrow(() -> transferService.transferSameBank(
-                "TN5912345678901234567890",
-                "TN5998765432109876543210",
-                new BigDecimal("500.00"),
-                "Payment"));
+                assertDoesNotThrow(() -> transferService.transferSameBank(
+                                "TN5912345678901234567890",
+                                "TN5998765432109876543210",
+                                new BigDecimal("500.00"),
+                                "Payment"));
 
-        verify(accountService, times(1)).transfer(anyString(), anyString(), any(BigDecimal.class));
-    }
+                verify(accountService, times(1)).transfer(anyString(), anyString(), any(BigDecimal.class));
+        }
 
-    @Test
-    @DisplayName("Interbank transfer - same currency successful")
-    void transferInterbank_SameCurrency_Success() {
-        when(accountService.getAccount(anyString())).thenReturn(fromAccount);
-        doNothing().when(businessRuleService).validateAccountStatus(any(Account.class));
-        doNothing().when(businessRuleService).validateTransferAmount(any(BigDecimal.class));
-        doNothing().when(businessRuleService).validateSufficientBalance(any(Account.class), any(BigDecimal.class));
-        doNothing().when(businessRuleService).validateDailyLimit(any(Account.class), any(BigDecimal.class));
-        when(accountRepository.save(any(Account.class))).thenReturn(fromAccount);
-        when(interbankTransferRepository.save(any(InterbankTransfer.class)))
-                .thenReturn(InterbankTransfer.builder().id(1L).referenceNumber("IBT-2025-12345").build());
+        @Test
+        @DisplayName("Interbank transfer - same currency successful")
+        void transferInterbank_SameCurrency_Success() {
+                when(accountService.getAccount(anyString())).thenReturn(fromAccount);
+                doNothing().when(businessRuleService).validateAccountStatus(any(Account.class));
+                doNothing().when(businessRuleService).validateTransferAmount(any(BigDecimal.class));
+                doNothing().when(businessRuleService).validateSufficientBalance(any(Account.class),
+                                any(BigDecimal.class));
+                doNothing().when(businessRuleService).validateDailyLimit(any(Account.class), any(BigDecimal.class));
+                when(accountRepository.save(any(Account.class))).thenReturn(fromAccount);
+                when(interbankTransferRepository.save(any(InterbankTransfer.class)))
+                                .thenReturn(InterbankTransfer.builder().id(1L).referenceNumber("IBT-2025-12345")
+                                                .build());
 
-        InterbankTransfer result = transferService.transferInterbank(
-                "TN5912345678901234567890",
-                "FR7612345678901234567890123",
-                "BNPAFRPP",
-                new BigDecimal("1000.00"),
-                "TND",
-                "International payment");
+                InterbankTransfer result = transferService.transferInterbank(
+                                "TN5912345678901234567890",
+                                "FR7612345678901234567890123",
+                                "BNPAFRPP",
+                                new BigDecimal("1000.00"),
+                                "TND",
+                                "International payment");
 
-        assertNotNull(result);
-        assertNotNull(result.getReferenceNumber());
-        verify(interbankTransferRepository, times(1)).save(any(InterbankTransfer.class));
-    }
+                assertNotNull(result);
+                assertNotNull(result.getReferenceNumber());
+                verify(interbankTransferRepository, times(1)).save(any(InterbankTransfer.class));
+        }
 
-    @Test
-    @DisplayName("Interbank transfer - with FX conversion")
-    void transferInterbank_WithFXConversion_Success() {
-        when(accountService.getAccount(anyString())).thenReturn(fromAccount);
-        when(fxService.convert(anyString(), anyString(), any(BigDecimal.class)))
-                .thenReturn(new BigDecimal("3270.00"));
-        doNothing().when(businessRuleService).validateAccountStatus(any(Account.class));
-        doNothing().when(businessRuleService).validateTransferAmount(any(BigDecimal.class));
-        doNothing().when(businessRuleService).validateSufficientBalance(any(Account.class), any(BigDecimal.class));
-        doNothing().when(businessRuleService).validateDailyLimit(any(Account.class), any(BigDecimal.class));
-        when(accountRepository.save(any(Account.class))).thenReturn(fromAccount);
-        when(interbankTransferRepository.save(any(InterbankTransfer.class)))
-                .thenReturn(InterbankTransfer.builder().id(1L).referenceNumber("IBT-2025-12345").build());
+        @Test
+        @DisplayName("Interbank transfer - with FX conversion")
+        void transferInterbank_WithFXConversion_Success() {
+                when(accountService.getAccount(anyString())).thenReturn(fromAccount);
+                when(fxService.convert(anyString(), anyString(), any(BigDecimal.class)))
+                                .thenReturn(new BigDecimal("3270.00"));
+                doNothing().when(businessRuleService).validateAccountStatus(any(Account.class));
+                doNothing().when(businessRuleService).validateTransferAmount(any(BigDecimal.class));
+                doNothing().when(businessRuleService).validateSufficientBalance(any(Account.class),
+                                any(BigDecimal.class));
+                doNothing().when(businessRuleService).validateDailyLimit(any(Account.class), any(BigDecimal.class));
+                when(accountRepository.save(any(Account.class))).thenReturn(fromAccount);
+                when(interbankTransferRepository.save(any(InterbankTransfer.class)))
+                                .thenReturn(InterbankTransfer.builder().id(1L).referenceNumber("IBT-2025-12345")
+                                                .build());
 
-        InterbankTransfer result = transferService.transferInterbank(
-                "TN5912345678901234567890",
-                "FR7612345678901234567890123",
-                "BNPAFRPP",
-                new BigDecimal("1000.00"),
-                "EUR",
-                "International payment");
+                InterbankTransfer result = transferService.transferInterbank(
+                                "TN5912345678901234567890",
+                                "FR7612345678901234567890123",
+                                "BNPAFRPP",
+                                new BigDecimal("1000.00"),
+                                "EUR",
+                                "International payment");
 
-        assertNotNull(result);
-        verify(fxService, times(1)).convert(anyString(), anyString(), any(BigDecimal.class));
-    }
+                assertNotNull(result);
+                verify(fxService, times(1)).convert(anyString(), anyString(), any(BigDecimal.class));
+        }
 
-    @Test
-    @DisplayName("Get transfer history - returns transfers")
-    void getTransferHistory_ValidIban_ReturnsTransfers() {
-        List<InterbankTransfer> sent = new ArrayList<>();
-        sent.add(InterbankTransfer.builder().id(1L).fromIban("TN5912345678901234567890").build());
+        @Test
+        @DisplayName("Get transfer history - returns transfers")
+        void getTransferHistory_ValidIban_ReturnsTransfers() {
+                List<InterbankTransfer> sent = new ArrayList<>();
+                sent.add(InterbankTransfer.builder().id(1L).fromIban("TN5912345678901234567890").build());
 
-        List<InterbankTransfer> received = new ArrayList<>();
-        received.add(InterbankTransfer.builder().id(2L).toIban("TN5912345678901234567890").build());
+                List<InterbankTransfer> received = new ArrayList<>();
+                received.add(InterbankTransfer.builder().id(2L).toIban("TN5912345678901234567890").build());
 
-        when(interbankTransferRepository.findByFromIban(anyString())).thenReturn(sent);
-        when(interbankTransferRepository.findByToIban(anyString())).thenReturn(received);
+                when(interbankTransferRepository.findByFromIban(anyString())).thenReturn(sent);
+                when(interbankTransferRepository.findByToIban(anyString())).thenReturn(received);
 
-        List<InterbankTransfer> result = transferService.getTransferHistory("TN5912345678901234567890");
+                List<InterbankTransfer> result = transferService.getTransferHistory("TN5912345678901234567890");
 
-        assertEquals(2, result.size());
-    }
+                assertEquals(2, result.size());
+        }
 
-    @Test
-    @DisplayName("Get transfer by reference - found")
-    void getTransferByReference_ValidReference_ReturnsTransfer() {
-        InterbankTransfer transfer = InterbankTransfer.builder()
-                .id(1L)
-                .referenceNumber("IBT-2025-12345")
-                .build();
+        @Test
+        @DisplayName("Get transfer by reference - found")
+        void getTransferByReference_ValidReference_ReturnsTransfer() {
+                InterbankTransfer transfer = InterbankTransfer.builder()
+                                .id(1L)
+                                .referenceNumber("IBT-2025-12345")
+                                .build();
 
-        when(interbankTransferRepository.findByReferenceNumber("IBT-2025-12345"))
-                .thenReturn(Optional.of(transfer));
+                when(interbankTransferRepository.findByReferenceNumber("IBT-2025-12345"))
+                                .thenReturn(Optional.of(transfer));
 
-        InterbankTransfer result = transferService.getTransferByReference("IBT-2025-12345");
+                InterbankTransfer result = transferService.getTransferByReference("IBT-2025-12345");
 
-        assertNotNull(result);
-        assertEquals("IBT-2025-12345", result.getReferenceNumber());
-    }
+                assertNotNull(result);
+                assertEquals("IBT-2025-12345", result.getReferenceNumber());
+        }
 
-    @Test
-    @DisplayName("Get transfer by reference - not found throws exception")
-    void getTransferByReference_NotFound_ThrowsException() {
-        when(interbankTransferRepository.findByReferenceNumber("INVALID"))
-                .thenReturn(Optional.empty());
+        @Test
+        @DisplayName("Get transfer by reference - not found throws exception")
+        void getTransferByReference_NotFound_ThrowsException() {
+                when(interbankTransferRepository.findByReferenceNumber("INVALID"))
+                                .thenReturn(Optional.empty());
 
-        RuntimeException exception = assertThrows(RuntimeException.class,
-                () -> transferService.getTransferByReference("INVALID"));
+                RuntimeException exception = assertThrows(RuntimeException.class,
+                                () -> transferService.getTransferByReference("INVALID"));
 
-        assertTrue(exception.getMessage().contains("Transfer not found"));
-    }
+                assertTrue(exception.getMessage().contains("Transfer not found"));
+        }
 }

@@ -1,0 +1,86 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.banking:corebanking >-----------------------
+[INFO] Building corebanking 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ corebanking ---
+[INFO] argLine set to -javaagent:C:\\Users\\oussa\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\UBank\\corebanking\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ corebanking ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 12 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ corebanking ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ corebanking ---
+[INFO] skip non existing resourceDirectory C:\UBank\corebanking\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ corebanking ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 28 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/SavingsAdminControllerTest.java: Some input files use or override a deprecated API.
+[INFO] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/SavingsAdminControllerTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] -------------------------------------------------------------
+[WARNING] COMPILATION WARNING : 
+[INFO] -------------------------------------------------------------
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/AccountControllerTest.java:[35,6] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/AccountControllerTest.java:[35,6] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/AccountControllerTest.java:[35,6] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/AccountControllerTest.java:[35,6] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/AccountControllerTest.java:[35,6] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/ChequeBookControllerTest.java:[41,10] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/ChequeBookControllerTest.java:[41,10] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/ChequeBookControllerTest.java:[41,10] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/ChequeBookControllerTest.java:[41,10] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/ChequeBookControllerTest.java:[41,10] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/ChequeBookControllerTest.java:[44,10] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/ChequeBookControllerTest.java:[44,10] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/ChequeBookControllerTest.java:[44,10] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/ChequeBookControllerTest.java:[44,10] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/ChequeBookControllerTest.java:[44,10] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/ChequeBookControllerTest.java:[47,10] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/ChequeBookControllerTest.java:[47,10] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/ChequeBookControllerTest.java:[47,10] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/ChequeBookControllerTest.java:[47,10] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/ChequeBookControllerTest.java:[47,10] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/TransferControllerTest.java:[40,6] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/TransferControllerTest.java:[40,6] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/TransferControllerTest.java:[40,6] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/TransferControllerTest.java:[40,6] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/TransferControllerTest.java:[40,6] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/TransferControllerTest.java:[43,6] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/TransferControllerTest.java:[43,6] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/TransferControllerTest.java:[43,6] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/TransferControllerTest.java:[43,6] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/UBank/corebanking/src/test/java/com/banking/core/controller/TransferControllerTest.java:[43,6] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[INFO] 30 warnings 
+[INFO] -------------------------------------------------------------
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/UBank/corebanking/src/test/java/com/banking/core/DomainExpansionTest.java:[68,51] cannot find symbol
+  symbol:   variable DEBIT
+  location: class com.banking.core.entity.CardType
+[INFO] 1 error
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.542 s
+[INFO] Finished at: 2025-11-24T11:04:38+01:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:testCompile (default-testCompile) on project corebanking: Compilation failure
+[ERROR] /C:/UBank/corebanking/src/test/java/com/banking/core/DomainExpansionTest.java:[68,51] cannot find symbol
+[ERROR]   symbol:   variable DEBIT
+[ERROR]   location: class com.banking.core.entity.CardType
+[ERROR] 
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

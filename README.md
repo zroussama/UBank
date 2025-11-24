@@ -716,3 +716,62 @@ Project Link: [https://github.com/zoussama/UBank](https://github.com/zoussama/UB
 ---
 
 **Made with ❤️ for educational purposes**
+### 💳 Card Management
+| Method | Endpoint | Description | Roles |
+|--------|----------|-------------|-------|
+| POST | `/api/v1/cards/apply` | Apply for a new card | USER |
+| POST | `/api/v1/cards/{id}/activate` | Activate a card | USER |
+| POST | `/api/v1/cards/{id}/freeze` | Freeze a card | USER |
+| PUT | `/api/v1/cards/{id}/limits` | Update card limits | USER |
+| GET | `/api/v1/cards/my-cards` | View my cards | USER |
+| GET | `/api/v1/admin/cards` | View all cards | ADMIN |
+
+#### Card Types
+1. **DEBIT_CLASSIC**: Standard debit card
+2. **DEBIT_PREMIUM**: High limits, premium benefits
+3. **CREDIT_CLASSIC**: Standard credit card
+4. **CREDIT_PREMIUM**: High credit limit
+5. **VIRTUAL**: Online use only
+6. **PREPAID**: Reloadable card
+
+---
+
+### 💰 Savings & Deposits
+| Method | Endpoint | Description | Roles |
+|--------|----------|-------------|-------|
+| POST | `/api/v1/savings/create` | Open new savings account | USER |
+| POST | `/api/v1/savings/{id}/deposit` | Deposit funds | USER |
+| POST | `/api/v1/savings/{id}/withdraw` | Withdraw funds | USER |
+| GET | `/api/v1/savings/{id}` | Get account details | USER |
+| GET | `/api/v1/savings/{id}/transactions` | Get transaction history | USER |
+| GET | `/api/v1/savings/{id}/simulate-interest` | Simulate interest earnings | USER |
+| POST | `/api/v1/savings/{id}/close` | Close account | USER |
+| GET | `/api/v1/admin/savings/accounts` | View all savings accounts | ADMIN |
+| POST | `/api/v1/admin/savings/interest/post` | Trigger monthly interest posting | ADMIN |
+
+#### Account Types
+1. **SAVINGS**: Standard savings (3.5%)
+2. **FIXED_TERM**: High interest (6.0%), penalty on early withdrawal
+3. **CHILDREN**: For minors (3.5%)
+4. **PREMIUM**: High balance required (5.5%)
+5. **MULTI_CURRENCY**: Foreign currency accounts (4.0%)
+
+---
+
+### 🏦 Loan Management API (Sprint 14)
+
+### Public Endpoints (No Auth)
+- POST /api/v1/public/loans/simulate - Loan calculator
+- GET /api/v1/public/loans/info - Loan types info
+
+### Customer Endpoints  
+- POST /api/v1/loans/apply - Apply for loan
+- GET /api/v1/loans/my-loans - View loans
+- POST /api/v1/loans/{id}/repay - Make payment
+
+### Admin Endpoints
+- GET /api/v1/admin/loans/pending - Pending applications
+- POST /api/v1/admin/loans/process/{id} - Approve/reject
+
+### Loan Types: CONSUMER, AUTO, BUSINESS, MORTGAGE, CONSTRUCTION, EDUCATION, DEBT_CONSOLIDATION
+### Rates: 4-14% (risk-adjusted)

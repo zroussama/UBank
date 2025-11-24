@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://ubank.com/soap/cheques"
+           targetNamespace="http://ubank.com/soap/cheques"
+           elementFormDefault="qualified">
+
+    <!-- Cheque Status Enum -->
+    <xs:simpleType name="ChequeStatus">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="PENDING"/>
+            <xs:enumeration value="ACCEPTED"/>
+            <xs:enumeration value="REJECTED"/>
+            <xs:enumeration value="CLEARED"/>
+            <xs:enumeration value="BOUNCED"/>
+            <xs:enumeration value="CANCELLED"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Register Cheque Request -->
+    <xs:element name="ChequeRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="chequeNumber" type="xs:string"/>
+                <xs:element name="issuerIban" type="xs:string"/>
+                <xs:element name="beneficiaryIban" type="xs:string"/>
+                <xs:element name="amount" type="xs:decimal"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Cheque Response -->
+    <xs:element name="ChequeResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="reference" type="xs:string"/>
+                <xs:element name="status" type="tns:ChequeStatus"/>
+                <xs:element name="message" type="xs:string"/>
+                <xs:element name="expectedClearingDate" type="xs:dateTime" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Process Cheque Request -->
+    <xs:element name="ProcessChequeRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="reference" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Cheque Status Request -->
+    <xs:element name="ChequeStatusRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="reference" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Cheque Status Response -->
+    <xs:element name="ChequeStatusResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="reference" type="xs:string"/>
+                <xs:element name="chequeNumber" type="xs:string"/>
+                <xs:element name="status" type="tns:ChequeStatus"/>
+                <xs:element name="amount" type="xs:decimal"/>
+                <xs:element name="transactionDate" type="xs:dateTime" minOccurs="0"/>
+                <xs:element name="reason" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

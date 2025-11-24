@@ -15,5 +15,7 @@ public interface IAccountService {
 
     Account getAccount(String iban);
 
+    Account getAccount(Long accountId);
+
     List<Account> getAccountsByCustomer(Long customerId);
 }

@@ -30,13 +30,18 @@ public class Transaction {
     private BigDecimal amount;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "transaction_type", nullable = false, length = 10)
-    private TransactionType transactionType;
+    @Column(nullable = false, length = 20)
+    private TransactionType type;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    @Builder.Default
+    private TransactionCategory category = TransactionCategory.TRANSFER;
 
     @Column(columnDefinition = "TEXT")
     private String reference;
 
     @CreationTimestamp
-    @Column(name = "created_at", updatable = false)
-    private OffsetDateTime createdAt;
+    @Column(name = "transaction_date", updatable = false)
+    private OffsetDateTime transactionDate;
 }

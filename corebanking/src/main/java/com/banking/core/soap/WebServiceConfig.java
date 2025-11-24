@@ -39,4 +39,19 @@ public class WebServiceConfig extends WsConfigurerAdapter {
     public XsdSchema transactionsSchema() {
         return new SimpleXsdSchema(new ClassPathResource("xsd/transactions.xsd"));
     }
+
+    @Bean(name = "cheques")
+    public DefaultWsdl11Definition chequeWsdl11Definition(XsdSchema chequesSchema) {
+        DefaultWsdl11Definition wsdl11Definition = new DefaultWsdl11Definition();
+        wsdl11Definition.setPortTypeName("ChequesPort");
+        wsdl11Definition.setLocationUri("/ws/cheques");
+        wsdl11Definition.setTargetNamespace("http://ubank.com/soap/cheques");
+        wsdl11Definition.setSchema(chequesSchema);
+        return wsdl11Definition;
+    }
+
+    @Bean
+    public XsdSchema chequesSchema() {
+        return new SimpleXsdSchema(new ClassPathResource("xsd/chequeTransaction.xsd"));
+    }
 }

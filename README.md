@@ -303,6 +303,82 @@ curl -X GET http://localhost:8085/api/auth/me \
 
 ---
 
+## 💼 Business Rules & Validation
+
+### Transfer Limits
+
+| Rule | Value | Enforcement |
+|------|-------|-------------|
+| Minimum Transfer | 1 TND | Per transaction |
+| Maximum Single Transfer | 10,000 TND | Per transaction |
+| Maximum Daily Transfer | 50,000 TND | Rolling 24 hours |
+| Minimum Balance | 100 TND | After transaction |
+
+### Account Status Rules
+
+| Status | Can Transact? | Description |
+|--------|---------------|-------------|
+| **ACTIVE** | ✅ Yes | Normal operations allowed |
+| **FROZEN** | ❌ No | Read-only, no transactions |
+| **CLOSED** | ❌ No | Account permanently closed |
+
+### Transfer Fees
+
+**Same Bank Transfers**
+- Fee: 10 TND flat fee
+- Currency: Same as account
+
+**Interbank Transfers**
+- Same Currency: 10 TND
+- Different Currency: 15 TND + 0.5% FX fee
+- Minimum Fee: 5 TND
+
+**Example:**
+```
+Transfer: 1000 EUR from TND account
+FX Rate: TND/EUR = 0.30581
+Converted: 3270 TND
+FX Fee: 3270 × 0.5% = 16.35 TND
+Base Fee: 15 TND
+Total Fee: 31.35 TND
+Total Deducted: 3301.35 TND
+```
+
+### Transaction Categories
+
+- **DEPOSIT** - Money added to account
+- **WITHDRAWAL** - Money removed from account
+- **TRANSFER** - Money moved between accounts
+- **FEE** - Service charges
+- **INTEREST** - Interest payments
+- **REFUND** - Refunded transactions
+
+### Validation Chain
+
+All transactions go through this validation:
+
+1. ✅ Account status check (must be ACTIVE)
+2. ✅ Transfer amount validation (min/max limits)
+3. ✅ Sufficient balance check (including minimum balance)
+4. ✅ Daily limit validation (rolling 24 hours)
+5. ✅ FX conversion (if needed)
+6. ✅ Fee calculation
+7. ✅ Transaction execution
+
+### Error Responses
+
+| Error | HTTP Code | Description |
+|-------|-----------|-------------|
+| Account Frozen | 403 | Account is frozen |
+| Account Closed | 403 | Account is closed |
+| Insufficient Balance | 400 | Not enough funds |
+| Below Minimum Balance | 400 | Would violate minimum balance |
+| Transfer Too Small | 400 | Below 1 TND minimum |
+| Transfer Too Large | 400 | Exceeds 10,000 TND limit |
+| Daily Limit Exceeded | 400 | Exceeds 50,000 TND daily limit |
+
+---
+
 ## 📖 API Documentation
 
 ### REST Endpoints

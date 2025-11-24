@@ -47,4 +47,21 @@ public class Account {
     @JoinColumn(name = "branch_id")
     private BankBranch branch;
 
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20)
+    @Builder.Default
+    private AccountStatus status = AccountStatus.ACTIVE;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "account_type", length = 20)
+    @Builder.Default
+    private AccountType accountType = AccountType.CURRENT;
+
+    @Column(name = "daily_limit", precision = 18, scale = 2)
+    @Builder.Default
+    private BigDecimal dailyLimit = new BigDecimal("50000.00");
+
+    @Column(name = "minimum_balance", precision = 18, scale = 2)
+    @Builder.Default
+    private BigDecimal minimumBalance = new BigDecimal("100.00");
 }

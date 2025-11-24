@@ -3,11 +3,13 @@ package com.banking.core.service.impl;
 import com.banking.core.entity.Account;
 import com.banking.core.entity.Customer;
 import com.banking.core.entity.Transaction;
+import com.banking.core.entity.TransactionCategory;
 import com.banking.core.entity.TransactionType;
 import com.banking.core.repository.AccountRepository;
 import com.banking.core.repository.CustomerRepository;
 import com.banking.core.repository.TransactionRepository;
 import com.banking.core.service.IAccountService;
+import com.banking.core.service.IBusinessRuleService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,6 +24,7 @@ public class AccountService implements IAccountService {
     private final AccountRepository accountRepository;
     private final CustomerRepository customerRepository;
     private final TransactionRepository transactionRepository;
+    private final IBusinessRuleService businessRuleService;
 
     @Override
     @Transactional
@@ -47,13 +50,18 @@ public class AccountService implements IAccountService {
     @Transactional
     public BigDecimal deposit(String iban, BigDecimal amount) {
         Account account = getAccount(iban);
+
+        // Validate account status
+        businessRuleService.validateAccountStatus(account);
+
         account.setBalance(account.getBalance().add(amount));
         accountRepository.save(account);
 
         Transaction transaction = Transaction.builder()
                 .account(account)
                 .amount(amount)
-                .transactionType(TransactionType.DEPOSIT)
+                .type(TransactionType.DEPOSIT)
+                .category(TransactionCategory.DEPOSIT)
                 .reference("Deposit to " + iban)
                 .build();
         transactionRepository.save(transaction);
@@ -65,16 +73,27 @@ public class AccountService implements IAccountService {
     @Transactional
     public BigDecimal withdraw(String iban, BigDecimal amount) {
         Account account = getAccount(iban);
-        if (account.getBalance().compareTo(amount) < 0) {
-            throw new RuntimeException("Insufficient funds");
-        }
+
+        // Validate account status
+        businessRuleService.validateAccountStatus(account);
+
+        // Validate transfer amount
+        businessRuleService.validateTransferAmount(amount);
+
+        // Validate sufficient balance
+        businessRuleService.validateSufficientBalance(account, amount);
+
+        // Validate daily limit
+        businessRuleService.validateDailyLimit(account, amount);
+
         account.setBalance(account.getBalance().subtract(amount));
         accountRepository.save(account);
 
         Transaction transaction = Transaction.builder()
                 .account(account)
                 .amount(amount)
-                .transactionType(TransactionType.WITHDRAWAL)
+                .type(TransactionType.WITHDRAWAL)
+                .category(TransactionCategory.WITHDRAWAL)
                 .reference("Withdrawal from " + iban)
                 .build();
         transactionRepository.save(transaction);
@@ -85,17 +104,59 @@ public class AccountService implements IAccountService {
     @Override
     @Transactional
     public void transfer(String fromIban, String toIban, BigDecimal amount) {
-        withdraw(fromIban, amount);
-        deposit(toIban, amount);
+        Account fromAccount = getAccount(fromIban);
+        Account toAccount = getAccount(toIban);
 
-        // Optionally update transaction references or create a transfer transaction
-        // record
-        // For now, we rely on the individual withdraw/deposit transactions
+        // Validate from account status
+        businessRuleService.validateAccountStatus(fromAccount);
+
+        // Validate to account status
+        businessRuleService.validateAccountStatus(toAccount);
+
+        // Validate transfer amount
+        businessRuleService.validateTransferAmount(amount);
+
+        // Validate sufficient balance
+        businessRuleService.validateSufficientBalance(fromAccount, amount);
+
+        // Validate daily limit
+        businessRuleService.validateDailyLimit(fromAccount, amount);
+
+        fromAccount.setBalance(fromAccount.getBalance().subtract(amount));
+        toAccount.setBalance(toAccount.getBalance().add(amount));
+
+        accountRepository.save(fromAccount);
+        accountRepository.save(toAccount);
+
+        Transaction debitTransaction = Transaction.builder()
+                .account(fromAccount)
+                .amount(amount)
+                .type(TransactionType.TRANSFER)
+                .category(TransactionCategory.TRANSFER)
+                .reference("Transfer to " + toIban)
+                .build();
+
+        Transaction creditTransaction = Transaction.builder()
+                .account(toAccount)
+                .amount(amount)
+                .type(TransactionType.TRANSFER)
+                .category(TransactionCategory.TRANSFER)
+                .reference("Transfer from " + fromIban)
+                .build();
+
+        transactionRepository.save(debitTransaction);
+        transactionRepository.save(creditTransaction);
     }
 
     @Override
     public Account getAccount(String iban) {
         return accountRepository.findByIban(iban)
+                .orElseThrow(() -> new RuntimeException("Account not found"));
+    }
+
+    @Override
+    public Account getAccount(Long accountId) {
+        return accountRepository.findById(accountId)
                 .orElseThrow(() -> new RuntimeException("Account not found"));
     }
 

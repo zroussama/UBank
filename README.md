@@ -215,7 +215,91 @@ mvn spring-boot:run
 Or run from your IDE:
 - Main class: `com.banking.core.BankingApplication`
 
-The application will start on: `http://localhost:8080`
+The application will start on: `http://localhost:8085`
+
+---
+
+## 🔐 Authentication & Security
+
+### JWT Authentication
+
+UBank uses JWT (JSON Web Token) for stateless authentication with role-based access control.
+
+#### Default Admin Credentials
+```
+Email: admin@ubank.com
+Password: admin123
+```
+
+#### Authentication Flow
+
+1. **Register** a new user (optional)
+2. **Login** to get JWT token
+3. **Use token** in Authorization header for protected endpoints
+
+### API Endpoints
+
+#### Public Endpoints (No Authentication Required)
+
+##### Register New User
+```bash
+curl -X POST http://localhost:8085/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "user@ubank.com",
+    "password": "password123",
+    "firstName": "John",
+    "lastName": "Doe"
+  }'
+```
+
+##### Login
+```bash
+curl -X POST http://localhost:8085/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "admin@ubank.com",
+    "password": "admin123"
+  }'
+```
+
+**Response:**
+```json
+{
+  "token": "eyJhbGciOiJIUzUxMiJ9...",
+  "email": "admin@ubank.com",
+  "role": "ADMIN"
+}
+```
+
+#### Protected Endpoints (Requires Authentication)
+
+##### Get Current User
+```bash
+curl -X GET http://localhost:8085/api/auth/me \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"
+```
+
+### Security Features
+
+✅ **JWT Authentication** - Stateless token-based auth  
+✅ **BCrypt Password Encryption** - Industry-standard hashing  
+✅ **Role-Based Access Control** - USER and ADMIN roles  
+✅ **Method-Level Security** - @PreAuthorize annotations  
+✅ **24-Hour Token Expiration** - Configurable lifetime  
+
+### Access Control
+
+| Endpoint | USER | ADMIN |
+|----------|------|-------|
+| POST /api/auth/register | ✅ Public | ✅ Public |
+| POST /api/auth/login | ✅ Public | ✅ Public |
+| GET /api/auth/me | ✅ | ✅ |
+| GET /api/accounts/* | ✅ | ✅ |
+| POST /api/accounts | ✅ | ✅ |
+| GET /api/customers/{id} | ✅ | ✅ |
+| POST /api/customers | ❌ | ✅ Admin Only |
+| GET /api/customers | ❌ | ✅ Admin Only |
 
 ---
 
@@ -223,7 +307,7 @@ The application will start on: `http://localhost:8080`
 
 ### REST Endpoints
 
-#### Base URL: `http://localhost:8080/api`
+#### Base URL: `http://localhost:8085/api`
 
 #### Accounts
 
@@ -329,12 +413,12 @@ GET /branches
 
 #### WSDL URL
 ```
-http://localhost:8080/ws/transactions.wsdl
+http://localhost:8085/ws/transactions.wsdl
 ```
 
 #### Endpoint
 ```
-http://localhost:8080/ws
+http://localhost:8085/ws
 ```
 
 #### Example Requests
@@ -414,18 +498,25 @@ The project includes unit tests for:
 #### Using cURL (REST)
 
 ```bash
-# Create account
-curl -X POST http://localhost:8080/api/accounts \
+# Login first to get token
+curl -X POST http://localhost:8085/api/auth/login \
   -H "Content-Type: application/json" \
+  -d '{"email":"admin@ubank.com","password":"admin123"}'
+
+# Create account (use token from login response)
+curl -X POST http://localhost:8085/api/accounts \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
   -d '{"customerId":1,"iban":"TN5912345678901234567890","balance":1000.00,"currency":"TND"}'
 
 # Get account
-curl http://localhost:8080/api/accounts/TN5912345678901234567890
+curl http://localhost:8085/api/accounts/TN5912345678901234567890 \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"
 ```
 
 #### Using SoapUI or Postman (SOAP)
 
-1. Import WSDL: `http://localhost:8080/ws/transactions.wsdl`
+1. Import WSDL: `http://localhost:8085/ws/transactions.wsdl`
 2. Create requests from the imported operations
 3. Execute deposit/withdraw/transfer operations
 

@@ -4,6 +4,8 @@ import com.banking.core.dto.CreateAccountRequest;
 import com.banking.core.entity.Account;
 import com.banking.core.service.IAccountService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -16,21 +18,27 @@ public class AccountController {
     private final IAccountService accountService;
 
     @PostMapping
-    public Account createAccount(@RequestBody CreateAccountRequest request) {
-        return accountService.createAccount(
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    public ResponseEntity<Account> createAccount(@RequestBody CreateAccountRequest request) {
+        Account account = accountService.createAccount(
                 request.getCustomerId(),
                 request.getIban(),
                 request.getBalance(),
                 request.getCurrency());
+        return ResponseEntity.ok(account);
     }
 
     @GetMapping("/{iban}")
-    public Account getAccount(@PathVariable String iban) {
-        return accountService.getAccount(iban);
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    public ResponseEntity<Account> getAccount(@PathVariable String iban) {
+        Account account = accountService.getAccount(iban);
+        return ResponseEntity.ok(account);
     }
 
     @GetMapping("/customer/{customerId}")
-    public List<Account> getAccountsByCustomer(@PathVariable Long customerId) {
-        return accountService.getAccountsByCustomer(customerId);
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    public ResponseEntity<List<Account>> getAccountsByCustomer(@PathVariable Long customerId) {
+        List<Account> accounts = accountService.getAccountsByCustomer(customerId);
+        return ResponseEntity.ok(accounts);
     }
 }

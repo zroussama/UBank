@@ -4,6 +4,7 @@ import com.banking.core.dto.CardApplicationDto;
 import com.banking.core.entity.*;
 import com.banking.core.repository.AccountRepository;
 import com.banking.core.repository.CardRepository;
+import com.banking.core.service.IRevenueService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -31,6 +32,9 @@ class CardServiceTest {
 
     @Mock
     private PasswordEncoder passwordEncoder;
+
+    @Mock
+    private IRevenueService revenueService;
 
     @InjectMocks
     private CardService cardService;

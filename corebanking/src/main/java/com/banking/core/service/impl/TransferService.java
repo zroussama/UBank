@@ -9,7 +9,9 @@ import com.banking.core.repository.InterbankTransferRepository;
 import com.banking.core.service.IAccountService;
 import com.banking.core.service.IBusinessRuleService;
 import com.banking.core.service.IFXService;
+import com.banking.core.service.IRevenueService;
 import com.banking.core.service.ITransferService;
+import com.banking.core.entity.RevenueType;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -30,8 +32,11 @@ public class TransferService implements ITransferService {
     private final IAccountService accountService;
     private final IBusinessRuleService businessRuleService;
     private final IFXService fxService;
+    private final IRevenueService revenueService;
     private final AccountRepository accountRepository;
     private final InterbankTransferRepository interbankTransferRepository;
+    private final AuditService auditService;
+    private final MfaService mfaService;
 
     @Override
     @Transactional
@@ -47,10 +52,27 @@ public class TransferService implements ITransferService {
     @Override
     @Transactional
     public InterbankTransfer transferInterbank(String fromIban, String toIban, String toBankCode,
-            BigDecimal amount, String currency, String description) {
+            BigDecimal amount, String currency, String description, String mfaCode) {
         log.info("Executing interbank transfer: {} -> {}, amount: {} {}", fromIban, toIban, amount, currency);
 
         Account fromAccount = accountService.getAccount(fromIban);
+
+        // MFA Check for high value transfers
+        if (amount.compareTo(new BigDecimal("1000")) > 0) {
+            com.banking.core.entity.Customer customer = fromAccount.getCustomer();
+            if (customer.getMfaEnabled() != null && customer.getMfaEnabled()) {
+                if (mfaCode == null || mfaCode.isEmpty()) {
+                    throw new RuntimeException("MFA code required for transfers over 1000 TND");
+                }
+                if (!mfaService.verify(customer.getMfaSecret(), mfaCode)) {
+                    throw new RuntimeException("Invalid MFA code");
+                }
+            } else {
+                // Requirement says "Enforce MFA", so we might want to block if not enabled.
+                // For now, let's log a warning or block. Let's block to be safe.
+                throw new RuntimeException("MFA must be enabled for transfers over 1000 TND");
+            }
+        }
 
         // Validate account status
         businessRuleService.validateAccountStatus(fromAccount);
@@ -96,7 +118,27 @@ public class TransferService implements ITransferService {
         transfer.setCompletedAt(OffsetDateTime.now());
         transfer = interbankTransferRepository.save(transfer);
 
+        // Record Revenue
+        revenueService.recordRevenue(
+                fromAccount.getId(),
+                transfer.getId(),
+                RevenueType.TRANSACTION_FEE,
+                fee,
+                fromAccount.getCurrency(),
+                "TUNISIA" // Defaulting to Tunisia for now
+        );
+
         log.info("Interbank transfer completed: {}", transfer.getReferenceNumber());
+
+        // Audit Log
+        auditService.log(
+                "INTERBANK_TRANSFER",
+                "InterbankTransfer",
+                transfer.getId().toString(),
+                fromIban, // Using IBAN as user identifier for now
+                String.format("Transfer of %s %s to %s (%s)", amount, currency, toIban, toBankCode),
+                "SUCCESS");
+
         return transfer;
     }
 

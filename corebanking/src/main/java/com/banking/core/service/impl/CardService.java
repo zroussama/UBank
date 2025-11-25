@@ -7,6 +7,7 @@ import com.banking.core.repository.AccountRepository;
 import com.banking.core.repository.CardRepository;
 import com.banking.core.repository.CardTransactionRepository;
 import com.banking.core.service.ICardService;
+import com.banking.core.service.IRevenueService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -28,6 +29,8 @@ public class CardService implements ICardService {
     private final AccountRepository accountRepository;
     private final CardTransactionRepository cardTransactionRepository;
     private final PasswordEncoder passwordEncoder;
+    private final IRevenueService revenueService;
+    private final AuditService auditService;
 
     @Override
     @Transactional
@@ -70,8 +73,21 @@ public class CardService implements ICardService {
 
         card = cardRepository.save(card);
 
-        // Charge issuance fee (simplified)
-        // In a real system, this would call TransactionService to deduct fee
+        card = cardRepository.save(card);
+
+        // Charge issuance fee
+        BigDecimal issuanceFee = new BigDecimal("10.00"); // Default fee
+        if (applicationDto.getCardType().toString().contains("PREMIUM")) {
+            issuanceFee = new BigDecimal("50.00");
+        }
+
+        revenueService.recordRevenue(
+                account.getId(),
+                card.getId(),
+                RevenueType.CARD_FEE,
+                issuanceFee,
+                account.getCurrency(),
+                "TUNISIA");
 
         log.info("Card issued successfully: {}", card.getId());
         return card;
@@ -87,7 +103,11 @@ public class CardService implements ICardService {
 
         // Verify PIN if needed, or set status
         card.setStatus(CardStatus.ACTIVE);
-        return cardRepository.save(card);
+        Card savedCard = cardRepository.save(card);
+
+        auditService.log("ACTIVATE_CARD", "Card", savedCard.getId().toString(), "SYSTEM", "Card activated", "SUCCESS");
+
+        return savedCard;
     }
 
     @Override
@@ -96,7 +116,11 @@ public class CardService implements ICardService {
         log.info("Freezing card: {}", cardId);
         Card card = getCardDetails(cardId);
         card.setStatus(CardStatus.FROZEN);
-        return cardRepository.save(card);
+        Card savedCard = cardRepository.save(card);
+
+        auditService.log("FREEZE_CARD", "Card", savedCard.getId().toString(), "SYSTEM", "Card frozen", "SUCCESS");
+
+        return savedCard;
     }
 
     @Override
@@ -108,7 +132,11 @@ public class CardService implements ICardService {
             throw new RuntimeException("Card is not frozen");
         }
         card.setStatus(CardStatus.ACTIVE);
-        return cardRepository.save(card);
+        Card savedCard = cardRepository.save(card);
+
+        auditService.log("UNFREEZE_CARD", "Card", savedCard.getId().toString(), "SYSTEM", "Card unfrozen", "SUCCESS");
+
+        return savedCard;
     }
 
     @Override
@@ -158,6 +186,8 @@ public class CardService implements ICardService {
         }
         card.setPin(passwordEncoder.encode(newPin));
         cardRepository.save(card);
+
+        auditService.log("CHANGE_PIN", "Card", card.getId().toString(), "SYSTEM", "PIN changed", "SUCCESS");
     }
 
     @Override

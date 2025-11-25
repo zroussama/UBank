@@ -2,24 +2,36 @@ spring:
   application:
     name: corebanking
   datasource:
-    url: jdbc:postgresql://localhost:5432/corebanking
-    username: bankuser
-    password: Password123!
+    url: jdbc:postgresql://localhost:5432/ubank
+    username: postgres
+    password: password
     driver-class-name: org.postgresql.Driver
-
   jpa:
     hibernate:
-      ddl-auto: update   # pour dev; en prod utiliser 'validate' ou géré par Flyway
+      ddl-auto: update
+    show-sql: true
     properties:
       hibernate:
         format_sql: true
         dialect: org.hibernate.dialect.PostgreSQLDialect
-    show-sql: true
-
   flyway:
     enabled: true
     baseline-on-migrate: true
 
-server:
-  port: 8085
+app:
+  security:
+    aes-key: "secret-key-12345" # 16 chars for 128-bit AESe: true
 
+logging:
+  level:
+    com.banking.core: DEBUG
+    org.springframework.web: INFO
+
+# Swagger / OpenAPI Configuration
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    operations-sorter: method

@@ -18,4 +18,5 @@ public class InterbankTransferRequest {
     private BigDecimal amount;
     private String currency;
     private String description;
+    private String mfaCode;
 }

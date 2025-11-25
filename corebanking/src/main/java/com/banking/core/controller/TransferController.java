@@ -48,7 +48,8 @@ public class TransferController {
                 request.getToBankCode(),
                 request.getAmount(),
                 request.getCurrency(),
-                request.getDescription());
+                request.getDescription(),
+                request.getMfaCode());
 
         InterbankTransferResponse response = InterbankTransferResponse.builder()
                 .transferId(transfer.getId())

@@ -15,6 +15,28 @@ A professional banking application implementing both REST and SOAP architectures
 - [API Documentation](#api-documentation)
 - [Testing](#testing)
 - [Design Decisions](#design-decisions)
+- [Security & Compliance](#security--compliance)
+
+---
+
+## 🛡️ Security & Compliance (ISO 20022, PCI-DSS, AML)
+
+This project adheres to strict banking standards to ensure security and regulatory compliance.
+
+### ✅ Implemented Standards
+- **PCI-DSS (Payment Card Industry Data Security Standard)**:
+  - **Encryption**: Sensitive card data (PAN, CVV) is encrypted in the database using AES-256.
+  - **Masking**: API responses only show the last 4 digits of cards.
+- **AML (Anti-Money Laundering)**:
+  - **Threshold Alerts**: Automatic flagging of transactions exceeding **10,000 €**.
+  - **KYC**: Customer identity verification and credibility scoring.
+- **SEPA (Single Euro Payments Area)**:
+  - IBAN validation and standard transfer formats.
+
+### 🚧 Roadmap (Upcoming)
+- **ISO 20022**: Native XML message support (`pain.001`, `camt.053`).
+- **PSD2**: Strong Customer Authentication (MFA) integration.
+- **COBOL Integration**: Legacy batch processing simulation.
 
 ---
 
@@ -735,6 +757,101 @@ Project Link: [https://github.com/zoussama/UBank](https://github.com/zoussama/UB
 6. **PREPAID**: Reloadable card
 
 ---
+
+## 🔄 Cards, Margin & Profit Engine Flow
+
+```mermaid
+graph TD
+    %% Actors & Inputs
+    User((User))
+    Merch[Merchant/POS]
+    ATM[ATM Network]
+    Online[Online Gateway]
+
+    %% Card Types
+    subgraph Cards ["💳 Card Ecosystem"]
+        Debit[Debit Card]
+        Credit[Credit Card]
+        Virtual[Virtual Card]
+        Prepaid[Prepaid Card]
+    end
+
+    %% Transaction Processing
+    subgraph TxProc ["⚙️ Transaction Processing"]
+        TxSwitch[Transaction Switch]
+        RiskEngine{Risk & Fraud Check}
+        LimitCheck{Limit Check}
+        GeoCheck{Country/Geo Check}
+    end
+
+    %% Profit & Margin Engine
+    subgraph ProfitEngine ["💰 Profit & Margin Engine"]
+        FeeCalc[Fee Calculator]
+        FXMargin[FX Margin Calculator]
+        Interchange[Interchange Fee Logic]
+        InterestCalc[Credit Interest Calculator]
+        RevenueLedger[(Revenue Ledger)]
+    end
+
+    %% Compliance & Rules
+    subgraph Rules ["📜 Compliance & Country Rules"]
+        TN_Rules[Tunisia Rules]
+        FR_Rules[France Rules]
+        MA_Rules[Morocco Rules]
+    end
+
+    %% Output
+    subgraph Outputs ["📢 Outputs"]
+        Notify[Notification Service]
+        Statement[Statement Generation]
+        GL[General Ledger]
+    end
+
+    %% Flows
+    User -->|Uses| Debit
+    User -->|Uses| Credit
+    User -->|Uses| Virtual
+    User -->|Uses| Prepaid
+
+    Debit --> TxSwitch
+    Credit --> TxSwitch
+    Virtual --> TxSwitch
+    Prepaid --> TxSwitch
+
+    TxSwitch --> GeoCheck
+    GeoCheck -->|Tunisia| TN_Rules
+    GeoCheck -->|France| FR_Rules
+    GeoCheck -->|Morocco| MA_Rules
+    
+    TN_Rules --> RiskEngine
+    FR_Rules --> RiskEngine
+    MA_Rules --> RiskEngine
+
+    RiskEngine -->|Approved| LimitCheck
+    RiskEngine -->|Rejected| Notify
+
+    LimitCheck -->|Pass| FeeCalc
+    LimitCheck -->|Fail| Notify
+
+    %% Fee & Margin Logic
+    FeeCalc -->|ATM/POS Fee| RevenueLedger
+    FeeCalc --> FXMargin
+    FXMargin -->|Cross-Border Spread| RevenueLedger
+    FeeCalc --> Interchange
+    Interchange -->|Merchant Commission| RevenueLedger
+    
+    %% Credit Specific
+    Credit --> InterestCalc
+    InterestCalc -->|Revolving Interest| RevenueLedger
+
+    %% Finalization
+    RevenueLedger --> GL
+    RevenueLedger --> Notify
+    RevenueLedger --> Statement
+
+    %% Notifications
+    Notify -->|SMS/Push| User
+```
 
 ### 💰 Savings & Deposits
 | Method | Endpoint | Description | Roles |

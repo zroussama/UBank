@@ -29,7 +29,7 @@ public interface ITransferService {
      * @return created interbank transfer record
      */
     InterbankTransfer transferInterbank(String fromIban, String toIban, String toBankCode,
-            BigDecimal amount, String currency, String description);
+            BigDecimal amount, String currency, String description, String mfaCode);
 
     /**
      * Get transfer history for an account

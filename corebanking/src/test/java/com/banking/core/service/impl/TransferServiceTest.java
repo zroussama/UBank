@@ -5,6 +5,7 @@ import com.banking.core.repository.AccountRepository;
 import com.banking.core.repository.InterbankTransferRepository;
 import com.banking.core.service.IAccountService;
 import com.banking.core.service.IBusinessRuleService;
+import com.banking.core.service.IRevenueService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -40,6 +41,12 @@ class TransferServiceTest {
 
         @Mock
         private InterbankTransferRepository interbankTransferRepository;
+
+        @Mock
+        private IRevenueService revenueService;
+
+        @Mock
+        private MfaService mfaService;
 
         @InjectMocks
         private TransferService transferService;
@@ -100,7 +107,8 @@ class TransferServiceTest {
                                 "BNPAFRPP",
                                 new BigDecimal("1000.00"),
                                 "TND",
-                                "International payment");
+                                "International payment",
+                                null);
 
                 assertNotNull(result);
                 assertNotNull(result.getReferenceNumber());
@@ -129,7 +137,8 @@ class TransferServiceTest {
                                 "BNPAFRPP",
                                 new BigDecimal("1000.00"),
                                 "EUR",
-                                "International payment");
+                                "International payment",
+                                null);
 
                 assertNotNull(result);
                 verify(fxService, times(1)).convert(anyString(), anyString(), any(BigDecimal.class));

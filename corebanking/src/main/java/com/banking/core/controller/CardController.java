@@ -2,6 +2,7 @@ package com.banking.core.controller;
 
 import com.banking.core.dto.CardApplicationDto;
 import com.banking.core.dto.CardLimitUpdateDto;
+import com.banking.core.dto.CardResponseDto;
 import com.banking.core.entity.Card;
 import com.banking.core.service.ICardService;
 import lombok.RequiredArgsConstructor;
@@ -16,44 +17,55 @@ import java.util.List;
 public class CardController {
 
     private final ICardService cardService;
+    private final com.banking.core.util.CardMapper cardMapper;
 
     @PostMapping("/apply")
-    public ResponseEntity<Card> applyForCard(@RequestBody CardApplicationDto applicationDto) {
-        return ResponseEntity.ok(cardService.issueCard(applicationDto));
+    public ResponseEntity<CardResponseDto> applyForCard(@RequestBody CardApplicationDto applicationDto) {
+        Card card = cardService.issueCard(applicationDto);
+        return ResponseEntity.ok(cardMapper.toDto(card));
     }
 
     @PostMapping("/{id}/activate")
-    public ResponseEntity<Card> activateCard(
+    public ResponseEntity<CardResponseDto> activateCard(
             @PathVariable Long id,
             @RequestParam String pin) {
-        return ResponseEntity.ok(cardService.activateCard(id, pin));
+        Card card = cardService.activateCard(id, pin);
+        return ResponseEntity.ok(cardMapper.toDto(card));
     }
 
     @PostMapping("/{id}/freeze")
-    public ResponseEntity<Card> freezeCard(@PathVariable Long id) {
-        return ResponseEntity.ok(cardService.freezeCard(id));
+    public ResponseEntity<CardResponseDto> freezeCard(@PathVariable Long id) {
+        Card card = cardService.freezeCard(id);
+        return ResponseEntity.ok(cardMapper.toDto(card));
     }
 
     @PostMapping("/{id}/unfreeze")
-    public ResponseEntity<Card> unfreezeCard(@PathVariable Long id) {
-        return ResponseEntity.ok(cardService.unfreezeCard(id));
+    public ResponseEntity<CardResponseDto> unfreezeCard(@PathVariable Long id) {
+        Card card = cardService.unfreezeCard(id);
+        return ResponseEntity.ok(cardMapper.toDto(card));
     }
 
     @PutMapping("/{id}/limits")
-    public ResponseEntity<Card> updateLimits(
+    public ResponseEntity<CardResponseDto> updateLimits(
             @PathVariable Long id,
             @RequestBody CardLimitUpdateDto limitDto) {
-        return ResponseEntity.ok(cardService.updateLimits(id, limitDto));
+        Card card = cardService.updateLimits(id, limitDto);
+        return ResponseEntity.ok(cardMapper.toDto(card));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Card> getCardDetails(@PathVariable Long id) {
-        return ResponseEntity.ok(cardService.getCardDetails(id));
+    public ResponseEntity<CardResponseDto> getCardDetails(@PathVariable Long id) {
+        Card card = cardService.getCardDetails(id);
+        return ResponseEntity.ok(cardMapper.toDto(card));
     }
 
     @GetMapping("/my-cards")
-    public ResponseEntity<List<Card>> getMyCards(@RequestParam Long customerId) {
-        return ResponseEntity.ok(cardService.getCustomerCards(customerId));
+    public ResponseEntity<List<CardResponseDto>> getMyCards(@RequestParam Long customerId) {
+        List<Card> cards = cardService.getCustomerCards(customerId);
+        List<CardResponseDto> dtos = cards.stream()
+                .map(cardMapper::toDto)
+                .toList();
+        return ResponseEntity.ok(dtos);
     }
 
     @PostMapping("/{id}/change-pin")
@@ -66,9 +78,10 @@ public class CardController {
     }
 
     @PostMapping("/{id}/replace")
-    public ResponseEntity<Card> replaceCard(
+    public ResponseEntity<CardResponseDto> replaceCard(
             @PathVariable Long id,
             @RequestParam String reason) {
-        return ResponseEntity.ok(cardService.replaceCard(id, reason));
+        Card card = cardService.replaceCard(id, reason);
+        return ResponseEntity.ok(cardMapper.toDto(card));
     }
 }

@@ -7,6 +7,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+import com.banking.core.util.AttributeEncryptor;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -24,13 +25,15 @@ public class Card {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "card_number", nullable = false, unique = true, length = 16)
+    @Column(name = "card_number", nullable = false, unique = true, length = 100)
+    @Convert(converter = AttributeEncryptor.class)
     private String cardNumber;
 
     @Column(name = "expiry_date", nullable = false)
     private LocalDate expiryDate;
 
-    @Column(nullable = false, length = 3)
+    @Column(nullable = false, length = 100)
+    @Convert(converter = AttributeEncryptor.class)
     private String cvv;
 
     @Column(nullable = false)

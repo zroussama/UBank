@@ -31,6 +31,12 @@ public class Customer {
     @Column(name = "email", nullable = false, unique = true, length = 200)
     private String email;
 
+    @Column(name = "mfa_secret")
+    private String mfaSecret;
+
+    @Column(name = "mfa_enabled")
+    private Boolean mfaEnabled;
+
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private OffsetDateTime createdAt;

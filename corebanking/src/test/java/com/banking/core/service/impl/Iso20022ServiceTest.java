@@ -9,8 +9,7 @@ import org.junit.jupiter.api.Test;
 import java.math.BigDecimal;
 import java.util.Collections;
 
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 class Iso20022ServiceTest {
 
@@ -36,9 +35,6 @@ class Iso20022ServiceTest {
         assertTrue(xml.contains("GrpHdr"));
         assertTrue(xml.contains("John Doe"));
         assertTrue(xml.contains("100.00"));
-        assertTrue(xml.contains("CstmrCdtTrfInitn"));
-        assertTrue(xml.contains("John Doe"));
-        assertTrue(xml.contains("100.00"));
     }
 
     @Test
@@ -56,5 +52,24 @@ class Iso20022ServiceTest {
         assertTrue(xml.contains("BkToCstmrStmt"));
         assertTrue(xml.contains("TN591234567890"));
         assertTrue(xml.contains("5000.00"));
+    }
+
+    @Test
+    @DisplayName("Generate pain.002 - returns valid XML")
+    void generatePain002_ValidData_ReturnsXml() {
+        String xml = iso20022Service.generatePain002("MSG-ORIG-123", "ACCP", "ACCP");
+
+        assertNotNull(xml);
+        assertTrue(xml.contains("CstmrPmtStsRpt"));
+        assertTrue(xml.contains("MSG-ORIG-123"));
+        assertTrue(xml.contains("ACCP"));
+    }
+
+    @Test
+    @DisplayName("Validate pain.002 - valid XML passes")
+    void validatePain002_ValidXml_Passes() {
+        String xml = iso20022Service.generatePain002("MSG-ORIG-123", "ACCP", "ACCP");
+
+        assertDoesNotThrow(() -> iso20022Service.validateXml(xml, "pain.002.001.03.xsd"));
     }
 }

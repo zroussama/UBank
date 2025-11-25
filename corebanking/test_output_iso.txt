@@ -1,0 +1,1338 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.banking:corebanking >-----------------------
+[INFO] Building corebanking 0.0.1-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:prepare-agent (default) @ corebanking ---
+[INFO] argLine set to -javaagent:C:\\Users\\oussa\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\UBank\\corebanking\\target\\jacoco.exec
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ corebanking ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 16 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:compile (default-compile) @ corebanking ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ corebanking ---
+[INFO] skip non existing resourceDirectory C:\UBank\corebanking\src\test\resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:testCompile (default-testCompile) @ corebanking ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.4:test (default-test) @ corebanking ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.banking.core.service.impl.Iso20022ServiceTest
+[ERROR] Tests run: 6, Failures: 0, Errors: 6, Skipped: 0, Time elapsed: 0.202 s <<< FAILURE! -- in com.banking.core.service.impl.Iso20022ServiceTest
+[ERROR] com.banking.core.service.impl.Iso20022ServiceTest.validatePain001_ValidXml_Passes -- Time elapsed: 0.023 s <<< ERROR!
+java.lang.Error: 
+Unresolved compilation problems: 
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Illegal modifier for the class DocumentPain002; only public, abstract & final are permitted
+	Illegal modifier for the class CstmrPmtStsRpt; only public, abstract & final are permitted
+	Illegal modifier for the class GrpHdrPain002; only public, abstract & final are permitted
+	Illegal modifier for the class InitgPty; only public, abstract & final are permitted
+	Illegal modifier for the class OrgnlGrpInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class TxInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class StsRsnInf; only public, abstract & final are permitted
+	Illegal modifier for the class Rsn; only public, abstract & final are permitted
+	Syntax error on token "}", delete this token
+
+	at com.banking.core.service.impl.Iso20022Service.<init>(Iso20022Service.java:209)
+	at com.banking.core.service.impl.Iso20022ServiceTest.<init>(Iso20022ServiceTest.java:16)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at java.base/java.util.Optional.orElseGet(Optional.java:364)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.banking.core.service.impl.Iso20022ServiceTest.generatePain001_ValidData_ReturnsXml -- Time elapsed: 0.005 s <<< ERROR!
+java.lang.Error: 
+Unresolved compilation problems: 
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Illegal modifier for the class DocumentPain002; only public, abstract & final are permitted
+	Illegal modifier for the class CstmrPmtStsRpt; only public, abstract & final are permitted
+	Illegal modifier for the class GrpHdrPain002; only public, abstract & final are permitted
+	Illegal modifier for the class InitgPty; only public, abstract & final are permitted
+	Illegal modifier for the class OrgnlGrpInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class TxInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class StsRsnInf; only public, abstract & final are permitted
+	Illegal modifier for the class Rsn; only public, abstract & final are permitted
+	Syntax error on token "}", delete this token
+
+	at com.banking.core.service.impl.Iso20022Service.<init>(Iso20022Service.java:209)
+	at com.banking.core.service.impl.Iso20022ServiceTest.<init>(Iso20022ServiceTest.java:16)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at java.base/java.util.Optional.orElseGet(Optional.java:364)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.banking.core.service.impl.Iso20022ServiceTest.validatePain002_ValidXml_Passes -- Time elapsed: 0.006 s <<< ERROR!
+java.lang.Error: 
+Unresolved compilation problems: 
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Illegal modifier for the class DocumentPain002; only public, abstract & final are permitted
+	Illegal modifier for the class CstmrPmtStsRpt; only public, abstract & final are permitted
+	Illegal modifier for the class GrpHdrPain002; only public, abstract & final are permitted
+	Illegal modifier for the class InitgPty; only public, abstract & final are permitted
+	Illegal modifier for the class OrgnlGrpInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class TxInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class StsRsnInf; only public, abstract & final are permitted
+	Illegal modifier for the class Rsn; only public, abstract & final are permitted
+	Syntax error on token "}", delete this token
+
+	at com.banking.core.service.impl.Iso20022Service.<init>(Iso20022Service.java:209)
+	at com.banking.core.service.impl.Iso20022ServiceTest.<init>(Iso20022ServiceTest.java:16)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at java.base/java.util.Optional.orElseGet(Optional.java:364)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.banking.core.service.impl.Iso20022ServiceTest.generateCamt053_ValidData_ReturnsXml -- Time elapsed: 0.002 s <<< ERROR!
+java.lang.Error: 
+Unresolved compilation problems: 
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Illegal modifier for the class DocumentPain002; only public, abstract & final are permitted
+	Illegal modifier for the class CstmrPmtStsRpt; only public, abstract & final are permitted
+	Illegal modifier for the class GrpHdrPain002; only public, abstract & final are permitted
+	Illegal modifier for the class InitgPty; only public, abstract & final are permitted
+	Illegal modifier for the class OrgnlGrpInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class TxInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class StsRsnInf; only public, abstract & final are permitted
+	Illegal modifier for the class Rsn; only public, abstract & final are permitted
+	Syntax error on token "}", delete this token
+
+	at com.banking.core.service.impl.Iso20022Service.<init>(Iso20022Service.java:209)
+	at com.banking.core.service.impl.Iso20022ServiceTest.<init>(Iso20022ServiceTest.java:16)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at java.base/java.util.Optional.orElseGet(Optional.java:364)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.banking.core.service.impl.Iso20022ServiceTest.generatePain002_ValidData_ReturnsXml -- Time elapsed: 0.004 s <<< ERROR!
+java.lang.Error: 
+Unresolved compilation problems: 
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Illegal modifier for the class DocumentPain002; only public, abstract & final are permitted
+	Illegal modifier for the class CstmrPmtStsRpt; only public, abstract & final are permitted
+	Illegal modifier for the class GrpHdrPain002; only public, abstract & final are permitted
+	Illegal modifier for the class InitgPty; only public, abstract & final are permitted
+	Illegal modifier for the class OrgnlGrpInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class TxInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class StsRsnInf; only public, abstract & final are permitted
+	Illegal modifier for the class Rsn; only public, abstract & final are permitted
+	Syntax error on token "}", delete this token
+
+	at com.banking.core.service.impl.Iso20022Service.<init>(Iso20022Service.java:209)
+	at com.banking.core.service.impl.Iso20022ServiceTest.<init>(Iso20022ServiceTest.java:16)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at java.base/java.util.Optional.orElseGet(Optional.java:364)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.banking.core.service.impl.Iso20022ServiceTest.validateXml_InvalidXml_ThrowsException -- Time elapsed: 0.004 s <<< ERROR!
+java.lang.Error: 
+Unresolved compilation problems: 
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Illegal modifier for the class DocumentPain002; only public, abstract & final are permitted
+	Illegal modifier for the class CstmrPmtStsRpt; only public, abstract & final are permitted
+	Illegal modifier for the class GrpHdrPain002; only public, abstract & final are permitted
+	Illegal modifier for the class InitgPty; only public, abstract & final are permitted
+	Illegal modifier for the class OrgnlGrpInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class TxInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class StsRsnInf; only public, abstract & final are permitted
+	Illegal modifier for the class Rsn; only public, abstract & final are permitted
+	Syntax error on token "}", delete this token
+
+	at com.banking.core.service.impl.Iso20022Service.<init>(Iso20022Service.java:209)
+	at com.banking.core.service.impl.Iso20022ServiceTest.<init>(Iso20022ServiceTest.java:16)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at java.base/java.util.Optional.orElseGet(Optional.java:364)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Errors: 
+[ERROR]   Iso20022ServiceTest.<init>:16 »  Unresolved compilation problems: 
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Illegal modifier for the class DocumentPain002; only public, abstract & final are permitted
+	Illegal modifier for the class CstmrPmtStsRpt; only public, abstract & final are permitted
+	Illegal modifier for the class GrpHdrPain002; only public, abstract & final are permitted
+	Illegal modifier for the class InitgPty; only public, abstract & final are permitted
+	Illegal modifier for the class OrgnlGrpInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class TxInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class StsRsnInf; only public, abstract & final are permitted
+	Illegal modifier for the class Rsn; only public, abstract & final are permitted
+	Syntax error on token "}", delete this token
+
+[ERROR]   Iso20022ServiceTest.<init>:16 »  Unresolved compilation problems: 
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Illegal modifier for the class DocumentPain002; only public, abstract & final are permitted
+	Illegal modifier for the class CstmrPmtStsRpt; only public, abstract & final are permitted
+	Illegal modifier for the class GrpHdrPain002; only public, abstract & final are permitted
+	Illegal modifier for the class InitgPty; only public, abstract & final are permitted
+	Illegal modifier for the class OrgnlGrpInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class TxInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class StsRsnInf; only public, abstract & final are permitted
+	Illegal modifier for the class Rsn; only public, abstract & final are permitted
+	Syntax error on token "}", delete this token
+
+[ERROR]   Iso20022ServiceTest.<init>:16 »  Unresolved compilation problems: 
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Illegal modifier for the class DocumentPain002; only public, abstract & final are permitted
+	Illegal modifier for the class CstmrPmtStsRpt; only public, abstract & final are permitted
+	Illegal modifier for the class GrpHdrPain002; only public, abstract & final are permitted
+	Illegal modifier for the class InitgPty; only public, abstract & final are permitted
+	Illegal modifier for the class OrgnlGrpInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class TxInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class StsRsnInf; only public, abstract & final are permitted
+	Illegal modifier for the class Rsn; only public, abstract & final are permitted
+	Syntax error on token "}", delete this token
+
+[ERROR]   Iso20022ServiceTest.<init>:16 »  Unresolved compilation problems: 
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Illegal modifier for the class DocumentPain002; only public, abstract & final are permitted
+	Illegal modifier for the class CstmrPmtStsRpt; only public, abstract & final are permitted
+	Illegal modifier for the class GrpHdrPain002; only public, abstract & final are permitted
+	Illegal modifier for the class InitgPty; only public, abstract & final are permitted
+	Illegal modifier for the class OrgnlGrpInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class TxInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class StsRsnInf; only public, abstract & final are permitted
+	Illegal modifier for the class Rsn; only public, abstract & final are permitted
+	Syntax error on token "}", delete this token
+
+[ERROR]   Iso20022ServiceTest.<init>:16 »  Unresolved compilation problems: 
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Illegal modifier for the class DocumentPain002; only public, abstract & final are permitted
+	Illegal modifier for the class CstmrPmtStsRpt; only public, abstract & final are permitted
+	Illegal modifier for the class GrpHdrPain002; only public, abstract & final are permitted
+	Illegal modifier for the class InitgPty; only public, abstract & final are permitted
+	Illegal modifier for the class OrgnlGrpInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class TxInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class StsRsnInf; only public, abstract & final are permitted
+	Illegal modifier for the class Rsn; only public, abstract & final are permitted
+	Syntax error on token "}", delete this token
+
+[ERROR]   Iso20022ServiceTest.<init>:16 »  Unresolved compilation problems: 
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert ";" to complete ConstructorDeclaration
+	Syntax error, insert ")" to complete ConstructorDeclaration
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Syntax error, insert "Identifier (" to complete ConstructorHeaderName
+	Illegal modifier for the class DocumentPain002; only public, abstract & final are permitted
+	Illegal modifier for the class CstmrPmtStsRpt; only public, abstract & final are permitted
+	Illegal modifier for the class GrpHdrPain002; only public, abstract & final are permitted
+	Illegal modifier for the class InitgPty; only public, abstract & final are permitted
+	Illegal modifier for the class OrgnlGrpInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class TxInfAndSts; only public, abstract & final are permitted
+	Illegal modifier for the class StsRsnInf; only public, abstract & final are permitted
+	Illegal modifier for the class Rsn; only public, abstract & final are permitted
+	Syntax error on token "}", delete this token
+
+[INFO] 
+[ERROR] Tests run: 6, Failures: 0, Errors: 6, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.114 s
+[INFO] Finished at: 2025-11-25T22:56:50+01:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project corebanking: 
+[ERROR] 
+[ERROR] See C:\UBank\corebanking\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

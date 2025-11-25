@@ -17,10 +17,21 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.UUID;
+import javax.xml.XMLConstants;
+import javax.xml.transform.stream.StreamSource;
+import javax.xml.validation.Schema;
+import javax.xml.validation.SchemaFactory;
+import javax.xml.validation.Validator;
+import java.io.StringReader;
+import java.net.URL;
 
 @Service
 @Slf4j
 public class Iso20022Service {
+
+    private static final String NAMESPACE_PAIN001 = "urn:iso:std:iso:20022:tech:xsd:pain.001.001.03";
+    private static final String NAMESPACE_PAIN002 = "urn:iso:std:iso:20022:tech:xsd:pain.002.001.03";
+    private static final String NAMESPACE_CAMT053 = "urn:iso:std:iso:20022:tech:xsd:camt.053.001.02";
 
     private final XmlMapper xmlMapper;
 
@@ -144,91 +155,145 @@ public class Iso20022Service {
         }
     }
 
+    public String generatePain002(String originalMsgId, String status, String reason) {
+        try {
+            DocumentPain002 doc = new DocumentPain002();
+            CstmrPmtStsRpt rpt = new CstmrPmtStsRpt();
+
+            // Group Header
+            GrpHdrPain002 grpHdr = new GrpHdrPain002();
+            grpHdr.msgId = "MSG-" + UUID.randomUUID().toString().substring(0, 8);
+            grpHdr.creDtTm = LocalDateTime.now().format(DateTimeFormatter.ISO_DATE_TIME);
+            grpHdr.initgPty = new InitgPty();
+            grpHdr.initgPty.nm = "UBank Core System";
+            rpt.grpHdr = grpHdr;
+
+            // Original Group Information
+            OrgnlGrpInfAndSts orgnlGrp = new OrgnlGrpInfAndSts();
+            orgnlGrp.orgnlMsgId = originalMsgId;
+            orgnlGrp.orgnlMsgNmId = "pain.001.001.03";
+            orgnlGrp.grpSts = status;
+            rpt.orgnlGrpInfAndSts = orgnlGrp;
+
+            // Transaction Information
+            TxInfAndSts txInf = new TxInfAndSts();
+            txInf.txSts = status;
+            StsRsnInf stsRsn = new StsRsnInf();
+            stsRsn.rsn = new Rsn();
+            stsRsn.rsn.cd = reason;
+            txInf.stsRsnInf = List.of(stsRsn);
+            rpt.txInfAndSts = List.of(txInf);
+
+            doc.cstmrPmtStsRpt = rpt;
+
+            return xmlMapper.writeValueAsString(doc);
+        } catch (Exception e) {
+            log.error("Error generating pain.002", e);
+            throw new RuntimeException("Error generating ISO 20022 message", e);
+        }
+    }
+
+    public void validateXml(String xml, String schemaName) {
+        try {
+            SchemaFactory factory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
+            URL schemaUrl = getClass().getResource("/xsd/" + schemaName);
+            if (schemaUrl == null) {
+                throw new RuntimeException("Schema not found: " + schemaName);
+            }
+            Schema schema = factory.newSchema(schemaUrl);
+            Validator validator = schema.newValidator();
+            validator.validate(new StreamSource(new StringReader(xml)));
+        } catch (Exception e) {
+            log.error("XML Validation failed", e);
+            throw new RuntimeException("XML Validation failed: " + e.getMessage(), e);
+        }
+    }
+
     // Inner classes for XML structure (Simplified pain.001.001.03)
     @Data
-    @JacksonXmlRootElement(localName = "Document")
+    @JacksonXmlRootElement(localName = "Document", namespace = NAMESPACE_PAIN001)
     static class Document {
-        @JacksonXmlProperty(localName = "CstmrCdtTrfInitn")
+        @JacksonXmlProperty(localName = "CstmrCdtTrfInitn", namespace = NAMESPACE_PAIN001)
         public CstmrCdtTrfInitn cstmrCdtTrfInitn;
     }
 
     @Data
     static class CstmrCdtTrfInitn {
-        @JacksonXmlProperty(localName = "GrpHdr")
+        @JacksonXmlProperty(localName = "GrpHdr", namespace = NAMESPACE_PAIN001)
         public GrpHdr grpHdr;
         @JacksonXmlElementWrapper(useWrapping = false)
-        @JacksonXmlProperty(localName = "PmtInf")
+        @JacksonXmlProperty(localName = "PmtInf", namespace = NAMESPACE_PAIN001)
         public List<PmtInf> pmtInf;
     }
 
     @Data
     static class GrpHdr {
-        @JacksonXmlProperty(localName = "MsgId")
+        @JacksonXmlProperty(localName = "MsgId", namespace = NAMESPACE_PAIN001)
         public String msgId;
-        @JacksonXmlProperty(localName = "CreDtTm")
+        @JacksonXmlProperty(localName = "CreDtTm", namespace = NAMESPACE_PAIN001)
         public String creDtTm;
-        @JacksonXmlProperty(localName = "NbOfTx")
+        @JacksonXmlProperty(localName = "NbOfTx", namespace = NAMESPACE_PAIN001)
         public int nbOfTx;
-        @JacksonXmlProperty(localName = "CtrlSum")
+        @JacksonXmlProperty(localName = "CtrlSum", namespace = NAMESPACE_PAIN001)
         public BigDecimal ctrlSum;
     }
 
     @Data
     static class PmtInf {
-        @JacksonXmlProperty(localName = "PmtInfId")
+        @JacksonXmlProperty(localName = "PmtInfId", namespace = NAMESPACE_PAIN001)
         public String pmtInfId;
-        @JacksonXmlProperty(localName = "PmtMtd")
+        @JacksonXmlProperty(localName = "PmtMtd", namespace = NAMESPACE_PAIN001)
         public String pmtMtd;
-        @JacksonXmlProperty(localName = "ReqdExctnDt")
+        @JacksonXmlProperty(localName = "ReqdExctnDt", namespace = NAMESPACE_PAIN001)
         public String reqdExctnDt;
-        @JacksonXmlProperty(localName = "Dbtr")
+        @JacksonXmlProperty(localName = "Dbtr", namespace = NAMESPACE_PAIN001)
         public Dbtr dbtr;
-        @JacksonXmlProperty(localName = "DbtrAcct")
+        @JacksonXmlProperty(localName = "DbtrAcct", namespace = NAMESPACE_PAIN001)
         public DbtrAcct dbtrAcct;
         @JacksonXmlElementWrapper(useWrapping = false)
-        @JacksonXmlProperty(localName = "CdtTrfTxInf")
+        @JacksonXmlProperty(localName = "CdtTrfTxInf", namespace = NAMESPACE_PAIN001)
         public List<CdtTrfTxInf> cdtTrfTxInf;
     }
 
     @Data
     static class Dbtr {
-        @JacksonXmlProperty(localName = "Nm")
+        @JacksonXmlProperty(localName = "Nm", namespace = NAMESPACE_PAIN001)
         public String nm;
     }
 
     @Data
     static class DbtrAcct {
-        @JacksonXmlProperty(localName = "Id")
+        @JacksonXmlProperty(localName = "Id", namespace = NAMESPACE_PAIN001)
         public Id id;
     }
 
     @Data
     static class Id {
-        @JacksonXmlProperty(localName = "IBAN")
+        @JacksonXmlProperty(localName = "IBAN", namespace = NAMESPACE_PAIN001)
         public String iban;
     }
 
     @Data
     static class CdtTrfTxInf {
-        @JacksonXmlProperty(localName = "PmtId")
+        @JacksonXmlProperty(localName = "PmtId", namespace = NAMESPACE_PAIN001)
         public PmtId pmtId;
-        @JacksonXmlProperty(localName = "Amt")
+        @JacksonXmlProperty(localName = "Amt", namespace = NAMESPACE_PAIN001)
         public Amt amt;
-        @JacksonXmlProperty(localName = "Cdtr")
+        @JacksonXmlProperty(localName = "Cdtr", namespace = NAMESPACE_PAIN001)
         public Cdtr cdtr;
-        @JacksonXmlProperty(localName = "CdtrAcct")
+        @JacksonXmlProperty(localName = "CdtrAcct", namespace = NAMESPACE_PAIN001)
         public CdtrAcct cdtrAcct;
     }
 
     @Data
     static class PmtId {
-        @JacksonXmlProperty(localName = "EndToEndId")
+        @JacksonXmlProperty(localName = "EndToEndId", namespace = NAMESPACE_PAIN001)
         public String endToEndId;
     }
 
     @Data
     static class Amt {
-        @JacksonXmlProperty(localName = "InstdAmt")
+        @JacksonXmlProperty(localName = "InstdAmt", namespace = NAMESPACE_PAIN001)
         public InstdAmt instdAmt;
     }
 
@@ -242,73 +307,73 @@ public class Iso20022Service {
 
     @Data
     static class Cdtr {
-        @JacksonXmlProperty(localName = "Nm")
+        @JacksonXmlProperty(localName = "Nm", namespace = NAMESPACE_PAIN001)
         public String nm;
     }
 
     @Data
     static class CdtrAcct {
-        @JacksonXmlProperty(localName = "Id")
+        @JacksonXmlProperty(localName = "Id", namespace = NAMESPACE_PAIN001)
         public Id id;
     }
 
     // Inner classes for camt.053
     @Data
-    @JacksonXmlRootElement(localName = "Document")
+    @JacksonXmlRootElement(localName = "Document", namespace = NAMESPACE_CAMT053)
     static class DocumentCamt {
-        @JacksonXmlProperty(localName = "BkToCstmrStmt")
+        @JacksonXmlProperty(localName = "BkToCstmrStmt", namespace = NAMESPACE_CAMT053)
         public BkToCstmrStmt bkToCstmrStmt;
     }
 
     @Data
     static class BkToCstmrStmt {
-        @JacksonXmlProperty(localName = "GrpHdr")
+        @JacksonXmlProperty(localName = "GrpHdr", namespace = NAMESPACE_CAMT053)
         public GrpHdr grpHdr;
         @JacksonXmlElementWrapper(useWrapping = false)
-        @JacksonXmlProperty(localName = "Stmt")
+        @JacksonXmlProperty(localName = "Stmt", namespace = NAMESPACE_CAMT053)
         public List<Stmt> stmt;
     }
 
     @Data
     static class Stmt {
-        @JacksonXmlProperty(localName = "Id")
+        @JacksonXmlProperty(localName = "Id", namespace = NAMESPACE_CAMT053)
         public String id;
-        @JacksonXmlProperty(localName = "CreDtTm")
+        @JacksonXmlProperty(localName = "CreDtTm", namespace = NAMESPACE_CAMT053)
         public String creDtTm;
-        @JacksonXmlProperty(localName = "Acct")
+        @JacksonXmlProperty(localName = "Acct", namespace = NAMESPACE_CAMT053)
         public Acct acct;
         @JacksonXmlElementWrapper(useWrapping = false)
-        @JacksonXmlProperty(localName = "Bal")
+        @JacksonXmlProperty(localName = "Bal", namespace = NAMESPACE_CAMT053)
         public List<Bal> bal;
     }
 
     @Data
     static class Acct {
-        @JacksonXmlProperty(localName = "Id")
+        @JacksonXmlProperty(localName = "Id", namespace = NAMESPACE_CAMT053)
         public Id id;
-        @JacksonXmlProperty(localName = "Ccy")
+        @JacksonXmlProperty(localName = "Ccy", namespace = NAMESPACE_CAMT053)
         public String ccy;
     }
 
     @Data
     static class Bal {
-        @JacksonXmlProperty(localName = "Tp")
+        @JacksonXmlProperty(localName = "Tp", namespace = NAMESPACE_CAMT053)
         public Tp tp;
-        @JacksonXmlProperty(localName = "Amt")
+        @JacksonXmlProperty(localName = "Amt", namespace = NAMESPACE_CAMT053)
         public AmtCamt amt;
-        @JacksonXmlProperty(localName = "Dt")
+        @JacksonXmlProperty(localName = "Dt", namespace = NAMESPACE_CAMT053)
         public Dt dt;
     }
 
     @Data
     static class Tp {
-        @JacksonXmlProperty(localName = "CdOrPrtry")
+        @JacksonXmlProperty(localName = "CdOrPrtry", namespace = NAMESPACE_CAMT053)
         public CdOrPrtry cdOrPrtry;
     }
 
     @Data
     static class CdOrPrtry {
-        @JacksonXmlProperty(localName = "Cd")
+        @JacksonXmlProperty(localName = "Cd", namespace = NAMESPACE_CAMT053)
         public String cd;
     }
 
@@ -322,7 +387,73 @@ public class Iso20022Service {
 
     @Data
     static class Dt {
-        @JacksonXmlProperty(localName = "Dt")
+        @JacksonXmlProperty(localName = "Dt", namespace = NAMESPACE_CAMT053)
         public String dt;
+    }
+
+    // Inner classes for pain.002
+    @Data
+    @JacksonXmlRootElement(localName = "Document", namespace = NAMESPACE_PAIN002)
+    static class DocumentPain002 {
+        @JacksonXmlProperty(localName = "CstmrPmtStsRpt", namespace = NAMESPACE_PAIN002)
+        public CstmrPmtStsRpt cstmrPmtStsRpt;
+    }
+
+    @Data
+    static class CstmrPmtStsRpt {
+        @JacksonXmlProperty(localName = "GrpHdr", namespace = NAMESPACE_PAIN002)
+        public GrpHdrPain002 grpHdr;
+        @JacksonXmlProperty(localName = "OrgnlGrpInfAndSts", namespace = NAMESPACE_PAIN002)
+        public OrgnlGrpInfAndSts orgnlGrpInfAndSts;
+        @JacksonXmlElementWrapper(useWrapping = false)
+        @JacksonXmlProperty(localName = "TxInfAndSts", namespace = NAMESPACE_PAIN002)
+        public List<TxInfAndSts> txInfAndSts;
+    }
+
+    @Data
+    static class GrpHdrPain002 {
+        @JacksonXmlProperty(localName = "MsgId", namespace = NAMESPACE_PAIN002)
+        public String msgId;
+        @JacksonXmlProperty(localName = "CreDtTm", namespace = NAMESPACE_PAIN002)
+        public String creDtTm;
+        @JacksonXmlProperty(localName = "InitgPty", namespace = NAMESPACE_PAIN002)
+        public InitgPty initgPty;
+    }
+
+    @Data
+    static class InitgPty {
+        @JacksonXmlProperty(localName = "Nm", namespace = NAMESPACE_PAIN002)
+        public String nm;
+    }
+
+    @Data
+    static class OrgnlGrpInfAndSts {
+        @JacksonXmlProperty(localName = "OrgnlMsgId", namespace = NAMESPACE_PAIN002)
+        public String orgnlMsgId;
+        @JacksonXmlProperty(localName = "OrgnlMsgNmId", namespace = NAMESPACE_PAIN002)
+        public String orgnlMsgNmId;
+        @JacksonXmlProperty(localName = "GrpSts", namespace = NAMESPACE_PAIN002)
+        public String grpSts;
+    }
+
+    @Data
+    static class TxInfAndSts {
+        @JacksonXmlProperty(localName = "TxSts", namespace = NAMESPACE_PAIN002)
+        public String txSts;
+        @JacksonXmlElementWrapper(useWrapping = false)
+        @JacksonXmlProperty(localName = "StsRsnInf", namespace = NAMESPACE_PAIN002)
+        public List<StsRsnInf> stsRsnInf;
+    }
+
+    @Data
+    static class StsRsnInf {
+        @JacksonXmlProperty(localName = "Rsn", namespace = NAMESPACE_PAIN002)
+        public Rsn rsn;
+    }
+
+    @Data
+    static class Rsn {
+        @JacksonXmlProperty(localName = "Cd", namespace = NAMESPACE_PAIN002)
+        public String cd;
     }
 }

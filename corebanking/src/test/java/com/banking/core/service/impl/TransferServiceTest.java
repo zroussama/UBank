@@ -48,6 +48,9 @@ class TransferServiceTest {
         @Mock
         private MfaService mfaService;
 
+        @Mock
+        private AuditService auditService;
+
         @InjectMocks
         private TransferService transferService;
 

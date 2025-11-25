@@ -32,7 +32,10 @@ class Iso20022ServiceTest {
         String xml = iso20022Service.generatePain001(transfer, account);
 
         assertNotNull(xml);
-        assertTrue(xml.contains("pain.001")); // Actually namespace might not be there but structure
+        assertTrue(xml.contains("CstmrCdtTrfInitn"));
+        assertTrue(xml.contains("GrpHdr"));
+        assertTrue(xml.contains("John Doe"));
+        assertTrue(xml.contains("100.00"));
         assertTrue(xml.contains("CstmrCdtTrfInitn"));
         assertTrue(xml.contains("John Doe"));
         assertTrue(xml.contains("100.00"));

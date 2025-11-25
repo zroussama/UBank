@@ -4,8 +4,10 @@ import com.banking.core.entity.Account;
 import com.banking.core.entity.InterbankTransfer;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlText;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -154,6 +156,7 @@ public class Iso20022Service {
     static class CstmrCdtTrfInitn {
         @JacksonXmlProperty(localName = "GrpHdr")
         public GrpHdr grpHdr;
+        @JacksonXmlElementWrapper(useWrapping = false)
         @JacksonXmlProperty(localName = "PmtInf")
         public List<PmtInf> pmtInf;
     }
@@ -182,6 +185,7 @@ public class Iso20022Service {
         public Dbtr dbtr;
         @JacksonXmlProperty(localName = "DbtrAcct")
         public DbtrAcct dbtrAcct;
+        @JacksonXmlElementWrapper(useWrapping = false)
         @JacksonXmlProperty(localName = "CdtTrfTxInf")
         public List<CdtTrfTxInf> cdtTrfTxInf;
     }
@@ -232,7 +236,7 @@ public class Iso20022Service {
     static class InstdAmt {
         @JacksonXmlProperty(isAttribute = true)
         public String ccy;
-        @JacksonXmlProperty(localName = "InstdAmt") // Value is text content
+        @JacksonXmlText
         public BigDecimal value;
     }
 
@@ -260,6 +264,7 @@ public class Iso20022Service {
     static class BkToCstmrStmt {
         @JacksonXmlProperty(localName = "GrpHdr")
         public GrpHdr grpHdr;
+        @JacksonXmlElementWrapper(useWrapping = false)
         @JacksonXmlProperty(localName = "Stmt")
         public List<Stmt> stmt;
     }
@@ -272,6 +277,7 @@ public class Iso20022Service {
         public String creDtTm;
         @JacksonXmlProperty(localName = "Acct")
         public Acct acct;
+        @JacksonXmlElementWrapper(useWrapping = false)
         @JacksonXmlProperty(localName = "Bal")
         public List<Bal> bal;
     }
@@ -310,7 +316,7 @@ public class Iso20022Service {
     static class AmtCamt {
         @JacksonXmlProperty(isAttribute = true)
         public String ccy;
-        @JacksonXmlProperty(localName = "Amt") // Value is text content
+        @JacksonXmlText
         public BigDecimal value;
     }
 

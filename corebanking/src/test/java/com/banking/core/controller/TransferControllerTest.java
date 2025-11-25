@@ -43,6 +43,12 @@ class TransferControllerTest {
         @MockBean
         private IFXService fxService;
 
+        @MockBean
+        private com.banking.core.security.JwtTokenProvider jwtTokenProvider;
+
+        @MockBean
+        private org.springframework.security.core.userdetails.UserDetailsService userDetailsService;
+
         @Test
         @WithMockUser(roles = "USER")
         @DisplayName("Same bank transfer - returns success")

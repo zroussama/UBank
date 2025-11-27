@@ -1,0 +1,52 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.banking:corebanking >-----------------------
+[INFO] Building corebanking 0.0.1-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:prepare-agent (default) @ corebanking ---
+[INFO] argLine set to -javaagent:C:\\Users\\oussa\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\UBank\\corebanking\\target\\jacoco.exec
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ corebanking ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 19 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:compile (default-compile) @ corebanking ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 188 source files with javac [debug parameters release 21] to target\classes
+[INFO] /C:/UBank/corebanking/src/main/java/com/banking/core/config/SftpInboundConfig.java: C:\UBank\corebanking\src\main\java\com\banking\core\config\SftpInboundConfig.java uses unchecked or unsafe operations.
+[INFO] /C:/UBank/corebanking/src/main/java/com/banking/core/config/SftpInboundConfig.java: Recompile with -Xlint:unchecked for details.
+[INFO] Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/UBank/corebanking/src/main/java/com/banking/core/config/SftpConfig.java:[42,41] incompatible types: cannot infer type arguments for org.springframework.integration.file.remote.session.CachingSessionFactory<>
+    reason: inference variable F has incompatible equality constraints com.jcraft.jsch.ChannelSftp.LsEntry,org.apache.sshd.sftp.client.SftpClient.DirEntry
+[ERROR] /C:/UBank/corebanking/src/main/java/com/banking/core/config/SftpConfig.java:[48,38] no suitable constructor found for SftpMessageHandler(org.springframework.integration.file.remote.session.SessionFactory<com.jcraft.jsch.ChannelSftp.LsEntry>)
+    constructor org.springframework.integration.sftp.outbound.SftpMessageHandler.SftpMessageHandler(org.springframework.integration.sftp.session.SftpRemoteFileTemplate) is not applicable
+      (argument mismatch; org.springframework.integration.file.remote.session.SessionFactory<com.jcraft.jsch.ChannelSftp.LsEntry> cannot be converted to org.springframework.integration.sftp.session.SftpRemoteFileTemplate)
+    constructor org.springframework.integration.sftp.outbound.SftpMessageHandler.SftpMessageHandler(org.springframework.integration.file.remote.session.SessionFactory<org.apache.sshd.sftp.client.SftpClient.DirEntry>) is not applicable
+      (argument mismatch; org.springframework.integration.file.remote.session.SessionFactory<com.jcraft.jsch.ChannelSftp.LsEntry> cannot be converted to org.springframework.integration.file.remote.session.SessionFactory<org.apache.sshd.sftp.client.SftpClient.DirEntry>)
+[INFO] 2 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.775 s
+[INFO] Finished at: 2025-11-27T23:27:42+01:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project corebanking: Compilation failure: Compilation failure: 
+[ERROR] /C:/UBank/corebanking/src/main/java/com/banking/core/config/SftpConfig.java:[42,41] incompatible types: cannot infer type arguments for org.springframework.integration.file.remote.session.CachingSessionFactory<>
+[ERROR]     reason: inference variable F has incompatible equality constraints com.jcraft.jsch.ChannelSftp.LsEntry,org.apache.sshd.sftp.client.SftpClient.DirEntry
+[ERROR] /C:/UBank/corebanking/src/main/java/com/banking/core/config/SftpConfig.java:[48,38] no suitable constructor found for SftpMessageHandler(org.springframework.integration.file.remote.session.SessionFactory<com.jcraft.jsch.ChannelSftp.LsEntry>)
+[ERROR]     constructor org.springframework.integration.sftp.outbound.SftpMessageHandler.SftpMessageHandler(org.springframework.integration.sftp.session.SftpRemoteFileTemplate) is not applicable
+[ERROR]       (argument mismatch; org.springframework.integration.file.remote.session.SessionFactory<com.jcraft.jsch.ChannelSftp.LsEntry> cannot be converted to org.springframework.integration.sftp.session.SftpRemoteFileTemplate)
+[ERROR]     constructor org.springframework.integration.sftp.outbound.SftpMessageHandler.SftpMessageHandler(org.springframework.integration.file.remote.session.SessionFactory<org.apache.sshd.sftp.client.SftpClient.DirEntry>) is not applicable
+[ERROR]       (argument mismatch; org.springframework.integration.file.remote.session.SessionFactory<com.jcraft.jsch.ChannelSftp.LsEntry> cannot be converted to org.springframework.integration.file.remote.session.SessionFactory<org.apache.sshd.sftp.client.SftpClient.DirEntry>)
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

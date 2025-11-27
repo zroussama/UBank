@@ -26,9 +26,8 @@ UPDATE account SET status = 'ACTIVE' WHERE status IS NULL;
 -- Update existing transactions with appropriate categories
 UPDATE transaction SET category = 
     CASE 
-        WHEN type = 'DEPOSIT' THEN 'DEPOSIT'
-        WHEN type = 'WITHDRAWAL' THEN 'WITHDRAWAL'
-        WHEN type = 'TRANSFER' THEN 'TRANSFER'
+        WHEN transaction_type = 'CREDIT' THEN 'DEPOSIT'
+        WHEN transaction_type = 'DEBIT' THEN 'WITHDRAWAL'
         ELSE 'TRANSFER'
     END
 WHERE category IS NULL OR category = 'TRANSFER';

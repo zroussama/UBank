@@ -14,12 +14,13 @@ CREATE TABLE savings_account (
     maturity_date DATE,
     minimum_balance DECIMAL(18, 2) DEFAULT 50.00,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    INDEX idx_customer_id (customer_id),
-    INDEX idx_account_type (account_type),
-    INDEX idx_maturity_date (maturity_date),
-    INDEX idx_active (active)
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
+
+CREATE INDEX idx_savings_customer_id ON savings_account(customer_id);
+CREATE INDEX idx_savings_account_type ON savings_account(account_type);
+CREATE INDEX idx_savings_maturity_date ON savings_account(maturity_date);
+CREATE INDEX idx_savings_active ON savings_account(active);
 
 -- Savings Transaction Table
 CREATE TABLE savings_transaction (
@@ -32,11 +33,12 @@ CREATE TABLE savings_transaction (
     reference VARCHAR(50) UNIQUE,
     notes VARCHAR(500),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    INDEX idx_savings_account_id (savings_account_id),
-    INDEX idx_transaction_type (transaction_type),
-    INDEX idx_transaction_date (transaction_date),
     FOREIGN KEY (savings_account_id) REFERENCES savings_account(id)
 );
+
+CREATE INDEX idx_savings_trans_account_id ON savings_transaction(savings_account_id);
+CREATE INDEX idx_savings_trans_type ON savings_transaction(transaction_type);
+CREATE INDEX idx_savings_trans_date ON savings_transaction(transaction_date);
 
 -- Interest Schedule Table
 CREATE TABLE interest_schedule (
@@ -47,8 +49,9 @@ CREATE TABLE interest_schedule (
     interest_accrued DECIMAL(18, 2) NOT NULL,
     posted BOOLEAN NOT NULL DEFAULT FALSE,
     posted_date TIMESTAMP,
-    INDEX idx_savings_account_id (savings_account_id),
-    INDEX idx_posted (posted),
-    INDEX idx_period (period_start, period_end),
     FOREIGN KEY (savings_account_id) REFERENCES savings_account(id)
 );
+
+CREATE INDEX idx_interest_schedule_account_id ON interest_schedule(savings_account_id);
+CREATE INDEX idx_interest_schedule_posted ON interest_schedule(posted);
+CREATE INDEX idx_interest_schedule_period ON interest_schedule(period_start, period_end);

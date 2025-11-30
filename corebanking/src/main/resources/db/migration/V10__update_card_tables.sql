@@ -1,12 +1,11 @@
--- Update card table
+-- Update card table  
 ALTER TABLE card ADD COLUMN pin VARCHAR(255);
 ALTER TABLE card ADD COLUMN status VARCHAR(20) DEFAULT 'ACTIVE';
 ALTER TABLE card ADD COLUMN daily_withdrawal_limit DECIMAL(18,2);
 ALTER TABLE card ADD COLUMN daily_purchase_limit DECIMAL(18,2);
 ALTER TABLE card ADD COLUMN contactless_enabled BOOLEAN DEFAULT TRUE;
 ALTER TABLE card ADD COLUMN online_enabled BOOLEAN DEFAULT TRUE;
-ALTER TABLE card ADD COLUMN updated_at DATETIME(6);
-ALTER TABLE card MODIFY COLUMN card_type VARCHAR(20);
+ALTER TABLE card ADD COLUMN updated_at TIMESTAMP;
 
 -- Create card_transaction table
 CREATE TABLE card_transaction (
@@ -18,7 +17,7 @@ CREATE TABLE card_transaction (
     location VARCHAR(50),
     status VARCHAR(20) NOT NULL,
     reference VARCHAR(255) NOT NULL UNIQUE,
-    transaction_date DATETIME(6),
+    transaction_date TIMESTAMP,
     FOREIGN KEY (card_id) REFERENCES card(id)
 );
 

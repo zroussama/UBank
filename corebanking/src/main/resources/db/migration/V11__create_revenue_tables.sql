@@ -7,7 +7,7 @@ CREATE TABLE revenue_entry (
     transaction_id BIGINT,
     date_recorded DATE NOT NULL,
     country VARCHAR(50),
-    created_at DATETIME(6)
+    created_at TIMESTAMP
 );
 
 CREATE INDEX idx_revenue_account_id ON revenue_entry(account_id);

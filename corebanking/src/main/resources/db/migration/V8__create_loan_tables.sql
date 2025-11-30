@@ -24,12 +24,13 @@ CREATE TABLE loan (
     last_payment_date TIMESTAMP,
     purpose VARCHAR(500),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    INDEX idx_loan_customer (customer_id),
-    INDEX idx_loan_account (account_id),
-    INDEX idx_loan_status (status),
-    INDEX idx_loan_number (loan_number)
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
+
+CREATE INDEX idx_loan_customer ON loan(customer_id);
+CREATE INDEX idx_loan_account ON loan(account_id);
+CREATE INDEX idx_loan_status ON loan(status);
+CREATE INDEX idx_loan_number ON loan(loan_number);
 
 -- Loan Transaction table
 CREATE TABLE loan_transaction (
@@ -44,11 +45,12 @@ CREATE TABLE loan_transaction (
     transaction_date TIMESTAMP NOT NULL,
     reference VARCHAR(50) UNIQUE,
     notes VARCHAR(500),
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    INDEX idx_loan_transaction_loan (loan_id),
-    INDEX idx_loan_transaction_ref (reference),
-    INDEX idx_loan_transaction_date (transaction_date)
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE INDEX idx_loan_transaction_loan ON loan_transaction(loan_id);
+CREATE INDEX idx_loan_transaction_ref ON loan_transaction(reference);
+CREATE INDEX idx_loan_transaction_date ON loan_transaction(transaction_date);
 
 -- Loan Schedule table
 CREATE TABLE loan_schedule (
@@ -65,11 +67,12 @@ CREATE TABLE loan_schedule (
     status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
     paid_date TIMESTAMP,
     penalty_amount DECIMAL(18,2) DEFAULT 0,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    INDEX idx_loan_schedule_loan (loan_id),
-    INDEX idx_loan_schedule_status (status),
-    INDEX idx_loan_schedule_due_date (due_date)
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE INDEX idx_loan_schedule_loan ON loan_schedule(loan_id);
+CREATE INDEX idx_loan_schedule_status ON loan_schedule(status);
+CREATE INDEX idx_loan_schedule_due_date ON loan_schedule(due_date);
 
 -- Loan Application table
 CREATE TABLE loan_application (
@@ -94,11 +97,12 @@ CREATE TABLE loan_application (
     rejection_reason TEXT,
     loan_id BIGINT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    INDEX idx_loan_app_customer (customer_id),
-    INDEX idx_loan_app_status (status),
-    INDEX idx_loan_app_number (application_number)
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
+
+CREATE INDEX idx_loan_app_customer ON loan_application(customer_id);
+CREATE INDEX idx_loan_app_status ON loan_application(status);
+CREATE INDEX idx_loan_app_number ON loan_application(application_number);
 
 -- Customer Credit Profile table
 CREATE TABLE customer_credit_profile (
@@ -113,7 +117,8 @@ CREATE TABLE customer_credit_profile (
     current_debt DECIMAL(18,2) DEFAULT 0,
     risk_level VARCHAR(20) DEFAULT 'MEDIUM',
     risk_flags TEXT,
-    last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    INDEX idx_credit_profile_customer (customer_id),
-    INDEX idx_credit_profile_score (credit_score)
+    last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
+
+CREATE INDEX idx_credit_profile_customer ON customer_credit_profile(customer_id);
+CREATE INDEX idx_credit_profile_score ON customer_credit_profile(credit_score);

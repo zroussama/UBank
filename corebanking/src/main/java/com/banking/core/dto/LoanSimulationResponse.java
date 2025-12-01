@@ -1,7 +1,6 @@
 package com.banking.core.dto;
 
 import com.banking.core.entity.LoanType;
-import com.banking.core.entity.RiskLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

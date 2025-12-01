@@ -1,9 +1,7 @@
 package com.banking.core.service;
 
-import com.banking.core.dto.CardApplicationDto;
-import com.banking.core.dto.CardLimitUpdateDto;
+import com.banking.core.dto.*;
 import com.banking.core.entity.Card;
-import com.banking.core.entity.CardStatus;
 
 import java.util.List;
 

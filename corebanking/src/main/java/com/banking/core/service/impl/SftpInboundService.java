@@ -1,5 +1,8 @@
 package com.banking.core.service.impl;
 
+import com.banking.core.dto.iso20022.camt054.Camt054Document;
+import com.banking.core.dto.iso20022.pacs002.Pacs002Document;
+import com.banking.core.dto.iso20022.pacs008.Pacs008Document;
 import com.banking.core.service.parser.IsoParser;
 import com.banking.core.service.parser.IsoParserFactory;
 import lombok.RequiredArgsConstructor;
@@ -38,7 +41,8 @@ public class SftpInboundService {
 
             log.info("Successfully parsed {} message", messageType);
 
-            // TODO: Process the parsed document (e.g., save to DB, trigger events)
+            // Process the parsed document
+            processDocument(document, messageType);
 
         } catch (IOException e) {
             log.error("Error reading file: {}", file.getName(), e);

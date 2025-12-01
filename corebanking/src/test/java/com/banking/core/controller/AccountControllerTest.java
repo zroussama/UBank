@@ -9,7 +9,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -26,92 +26,98 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(AccountController.class)
 class AccountControllerTest {
 
-    @Autowired
-    private MockMvc mockMvc;
+        @Autowired
+        private MockMvc mockMvc;
 
-    @Autowired
-    private ObjectMapper objectMapper;
+        @Autowired
+        private ObjectMapper objectMapper;
 
-    @MockBean
-    private IAccountService accountService;
+        @MockitoBean
+        private IAccountService accountService;
 
-    private Account testAccount;
-    private CreateAccountRequest createRequest;
+        @MockitoBean
+        private com.banking.core.security.JwtTokenProvider jwtTokenProvider;
 
-    @BeforeEach
-    void setUp() {
-        Customer customer = Customer.builder()
-                .firstName("Test")
-                .lastName("User")
-                .email("test@example.com")
-                .build();
-        customer.setId(1L);
+        @MockitoBean
+        private org.springframework.security.core.userdetails.UserDetailsService userDetailsService;
 
-        testAccount = Account.builder()
-                .customer(customer)
-                .iban("TN5912345678901234567890")
-                .balance(BigDecimal.valueOf(1000))
-                .currency("TND")
-                .build();
-        testAccount.setId(1L);
+        private Account testAccount;
+        private CreateAccountRequest createRequest;
 
-        createRequest = new CreateAccountRequest();
-        createRequest.setCustomerId(1L);
-        createRequest.setIban("TN5912345678901234567890");
-        createRequest.setBalance(BigDecimal.valueOf(1000));
-        createRequest.setCurrency("TND");
-    }
+        @BeforeEach
+        void setUp() {
+                Customer customer = Customer.builder()
+                                .firstName("Test")
+                                .lastName("User")
+                                .email("test@example.com")
+                                .build();
+                customer.setId(1L);
 
-    @Test
-    void createAccount_Success() throws Exception {
-        // Arrange
-        when(accountService.createAccount(anyLong(), anyString(), any(BigDecimal.class), anyString()))
-                .thenReturn(testAccount);
+                testAccount = Account.builder()
+                                .customer(customer)
+                                .iban("TN5912345678901234567890")
+                                .balance(BigDecimal.valueOf(1000))
+                                .currency("TND")
+                                .build();
+                testAccount.setId(1L);
 
-        // Act & Assert
-        mockMvc.perform(post("/api/accounts")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(createRequest)))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.iban").value("TN5912345678901234567890"))
-                .andExpect(jsonPath("$.balance").value(1000))
-                .andExpect(jsonPath("$.currency").value("TND"));
-    }
+                createRequest = new CreateAccountRequest();
+                createRequest.setCustomerId(1L);
+                createRequest.setIban("TN5912345678901234567890");
+                createRequest.setBalance(BigDecimal.valueOf(1000));
+                createRequest.setCurrency("TND");
+        }
 
-    @Test
-    void getAccount_Found() throws Exception {
-        // Arrange
-        when(accountService.getAccount("TN5912345678901234567890"))
-                .thenReturn(testAccount);
+        @Test
+        void createAccount_Success() throws Exception {
+                // Arrange
+                when(accountService.createAccount(anyLong(), anyString(), any(BigDecimal.class), anyString()))
+                                .thenReturn(testAccount);
 
-        // Act & Assert
-        mockMvc.perform(get("/api/accounts/TN5912345678901234567890"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.iban").value("TN5912345678901234567890"))
-                .andExpect(jsonPath("$.balance").value(1000));
-    }
+                // Act & Assert
+                mockMvc.perform(post("/api/accounts")
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(objectMapper.writeValueAsString(createRequest)))
+                                .andExpect(status().isOk())
+                                .andExpect(jsonPath("$.iban").value("TN5912345678901234567890"))
+                                .andExpect(jsonPath("$.balance").value(1000))
+                                .andExpect(jsonPath("$.currency").value("TND"));
+        }
 
-    @Test
-    void getAccountsByCustomer_Success() throws Exception {
-        // Arrange
-        when(accountService.getAccountsByCustomer(1L))
-                .thenReturn(Arrays.asList(testAccount));
+        @Test
+        void getAccount_Found() throws Exception {
+                // Arrange
+                when(accountService.getAccount("TN5912345678901234567890"))
+                                .thenReturn(testAccount);
 
-        // Act & Assert
-        mockMvc.perform(get("/api/accounts/customer/1"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].iban").value("TN5912345678901234567890"))
-                .andExpect(jsonPath("$[0].balance").value(1000));
-    }
+                // Act & Assert
+                mockMvc.perform(get("/api/accounts/TN5912345678901234567890"))
+                                .andExpect(status().isOk())
+                                .andExpect(jsonPath("$.iban").value("TN5912345678901234567890"))
+                                .andExpect(jsonPath("$.balance").value(1000));
+        }
 
-    @Test
-    void getAccount_NotFound_Returns500() throws Exception {
-        // Arrange
-        when(accountService.getAccount("INVALID_IBAN"))
-                .thenThrow(new RuntimeException("Account not found"));
+        @Test
+        void getAccountsByCustomer_Success() throws Exception {
+                // Arrange
+                when(accountService.getAccountsByCustomer(1L))
+                                .thenReturn(Arrays.asList(testAccount));
 
-        // Act & Assert
-        mockMvc.perform(get("/api/accounts/INVALID_IBAN"))
-                .andExpect(status().is5xxServerError());
-    }
+                // Act & Assert
+                mockMvc.perform(get("/api/accounts/customer/1"))
+                                .andExpect(status().isOk())
+                                .andExpect(jsonPath("$[0].iban").value("TN5912345678901234567890"))
+                                .andExpect(jsonPath("$[0].balance").value(1000));
+        }
+
+        @Test
+        void getAccount_NotFound_Returns500() throws Exception {
+                // Arrange
+                when(accountService.getAccount("INVALID_IBAN"))
+                                .thenThrow(new RuntimeException("Account not found"));
+
+                // Act & Assert
+                mockMvc.perform(get("/api/accounts/INVALID_IBAN"))
+                                .andExpect(status().is5xxServerError());
+        }
 }

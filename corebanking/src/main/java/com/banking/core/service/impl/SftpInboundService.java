@@ -53,6 +53,78 @@ public class SftpInboundService {
         }
     }
 
+    /**
+     * Process the parsed ISO 20022 document based on its type
+     */
+    private void processDocument(Object document, String messageType) {
+        log.info("Processing {} document", messageType);
+
+        if (document instanceof Pacs008Document) {
+            processIncomingPayment((Pacs008Document) document);
+        } else if (document instanceof Pacs002Document) {
+            processPaymentStatus((Pacs002Document) document);
+        } else if (document instanceof Camt054Document) {
+            processAccountNotification((Camt054Document) document);
+        } else {
+            log.warn("Unknown document type: {}", document.getClass().getName());
+        }
+    }
+
+    /**
+     * Process incoming payment instruction (pacs.008)
+     */
+    private void processIncomingPayment(Pacs008Document doc) {
+        log.info("Processing incoming payment (pacs.008)");
+
+        // Extract payment information
+        var payment = doc.getFiToFICstmrCdtTrf();
+        if (payment != null && payment.getCdtTrfTxInf() != null && !payment.getCdtTrfTxInf().isEmpty()) {
+            var txInfo = payment.getCdtTrfTxInf().get(0);
+            log.info("Payment amount: {} {}",
+                    txInfo.getIntrBkSttlmAmt().getValue(),
+                    txInfo.getIntrBkSttlmAmt().getCcy());
+
+            // TODO: Create transaction record in database
+            // TODO: Update account balances
+            // TODO: Send confirmation notification
+        }
+    }
+
+    /**
+     * Process payment status report (pacs.002)
+     */
+    private void processPaymentStatus(Pacs002Document doc) {
+        log.info("Processing payment status (pacs.002)");
+
+        // Extract status information
+        var statusReport = doc.getFiToFIPmtStsRpt();
+        if (statusReport != null && statusReport.getTxInfAndSts() != null && !statusReport.getTxInfAndSts().isEmpty()) {
+            var txStatus = statusReport.getTxInfAndSts().get(0);
+            log.info("Transaction status update received");
+
+            // TODO: Update transaction status in database
+            // TODO: Notify relevant parties of status change
+        }
+    }
+
+    /**
+     * Process account notification (camt.054)
+     */
+    private void processAccountNotification(Camt054Document doc) {
+        log.info("Processing account notification (camt.054)");
+
+        // Extract notification information
+        var notification = doc.getBkToCstmrDbtCdtNtfctn();
+        if (notification != null && notification.getNtfctn() != null && !notification.getNtfctn().isEmpty()) {
+            var ntf = notification.getNtfctn().get(0);
+            log.info("Account notification received");
+
+            // TODO: Process account entries
+            // TODO: Update account statement
+            // TODO: Trigger reconciliation if needed
+        }
+    }
+
     private String determineMessageType(String content) {
         if (content.contains("pacs.008"))
             return "pacs.008";

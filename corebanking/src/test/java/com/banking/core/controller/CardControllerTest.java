@@ -1,5 +1,6 @@
 package com.banking.core.controller;
 
+import com.banking.core.config.TestSecurityConfig;
 import com.banking.core.dto.CardApplicationDto;
 import com.banking.core.entity.Card;
 import com.banking.core.entity.CardStatus;
@@ -11,6 +12,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
@@ -25,6 +27,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(CardController.class)
+@Import(TestSecurityConfig.class)
 class CardControllerTest {
 
     @Autowired

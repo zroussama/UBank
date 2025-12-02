@@ -1,5 +1,6 @@
 package com.banking.core.controller;
 
+import com.banking.core.config.TestSecurityConfig;
 import com.banking.core.dto.CreateAccountRequest;
 import com.banking.core.entity.Account;
 import com.banking.core.entity.Customer;
@@ -9,6 +10,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
@@ -24,6 +26,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(AccountController.class)
+@Import(TestSecurityConfig.class)
 class AccountControllerTest {
 
         @Autowired
@@ -34,12 +37,6 @@ class AccountControllerTest {
 
         @MockitoBean
         private IAccountService accountService;
-
-        @MockitoBean
-        private com.banking.core.security.JwtTokenProvider jwtTokenProvider;
-
-        @MockitoBean
-        private org.springframework.security.core.userdetails.UserDetailsService userDetailsService;
 
         private Account testAccount;
         private CreateAccountRequest createRequest;

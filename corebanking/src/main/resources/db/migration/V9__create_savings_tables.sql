@@ -14,7 +14,7 @@ CREATE TABLE savings_account (
     maturity_date DATE,
     minimum_balance DECIMAL(18, 2) DEFAULT 50.00,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE INDEX idx_savings_customer_id ON savings_account(customer_id);

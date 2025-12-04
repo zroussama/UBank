@@ -24,7 +24,7 @@ CREATE TABLE loan (
     last_payment_date TIMESTAMP,
     purpose VARCHAR(500),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE INDEX idx_loan_customer ON loan(customer_id);
@@ -97,7 +97,7 @@ CREATE TABLE loan_application (
     rejection_reason TEXT,
     loan_id BIGINT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE INDEX idx_loan_app_customer ON loan_application(customer_id);
@@ -117,7 +117,7 @@ CREATE TABLE customer_credit_profile (
     current_debt DECIMAL(18,2) DEFAULT 0,
     risk_level VARCHAR(20) DEFAULT 'MEDIUM',
     risk_flags TEXT,
-    last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE INDEX idx_credit_profile_customer ON customer_credit_profile(customer_id);

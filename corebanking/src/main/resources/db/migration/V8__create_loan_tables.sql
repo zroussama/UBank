@@ -2,7 +2,7 @@
 
 -- Loan table
 CREATE TABLE loan (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id BIGINT IDENTITY PRIMARY KEY,
     loan_number VARCHAR(50) UNIQUE NOT NULL,
     customer_id BIGINT NOT NULL,
     account_id BIGINT NOT NULL,
@@ -34,7 +34,7 @@ CREATE INDEX idx_loan_number ON loan(loan_number);
 
 -- Loan Transaction table
 CREATE TABLE loan_transaction (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id BIGINT IDENTITY PRIMARY KEY,
     loan_id BIGINT NOT NULL,
     transaction_type VARCHAR(20) NOT NULL,
     amount DECIMAL(18,2) NOT NULL,
@@ -54,7 +54,7 @@ CREATE INDEX idx_loan_transaction_date ON loan_transaction(transaction_date);
 
 -- Loan Schedule table
 CREATE TABLE loan_schedule (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id BIGINT IDENTITY PRIMARY KEY,
     loan_id BIGINT NOT NULL,
     installment_number INT NOT NULL,
     due_date DATE NOT NULL,
@@ -76,7 +76,7 @@ CREATE INDEX idx_loan_schedule_due_date ON loan_schedule(due_date);
 
 -- Loan Application table
 CREATE TABLE loan_application (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id BIGINT IDENTITY PRIMARY KEY,
     application_number VARCHAR(50) UNIQUE NOT NULL,
     customer_id BIGINT NOT NULL,
     account_id BIGINT NOT NULL,
@@ -106,7 +106,7 @@ CREATE INDEX idx_loan_app_number ON loan_application(application_number);
 
 -- Customer Credit Profile table
 CREATE TABLE customer_credit_profile (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id BIGINT IDENTITY PRIMARY KEY,
     customer_id BIGINT UNIQUE NOT NULL,
     credit_score INT NOT NULL DEFAULT 0,
     total_loans INT NOT NULL DEFAULT 0,

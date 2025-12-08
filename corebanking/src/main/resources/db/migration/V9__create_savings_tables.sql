@@ -2,7 +2,7 @@
 
 -- Savings Account Table
 CREATE TABLE savings_account (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id BIGINT IDENTITY PRIMARY KEY,
     customer_id BIGINT NOT NULL,
     account_number VARCHAR(50) NOT NULL UNIQUE,
     iban VARCHAR(34),
@@ -24,7 +24,7 @@ CREATE INDEX idx_savings_active ON savings_account(active);
 
 -- Savings Transaction Table
 CREATE TABLE savings_transaction (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id BIGINT IDENTITY PRIMARY KEY,
     savings_account_id BIGINT NOT NULL,
     transaction_type VARCHAR(20) NOT NULL,
     amount DECIMAL(18, 2) NOT NULL,
@@ -42,7 +42,7 @@ CREATE INDEX idx_savings_trans_date ON savings_transaction(transaction_date);
 
 -- Interest Schedule Table
 CREATE TABLE interest_schedule (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id BIGINT IDENTITY PRIMARY KEY,
     savings_account_id BIGINT NOT NULL,
     period_start DATE NOT NULL,
     period_end DATE NOT NULL,

@@ -9,7 +9,7 @@ ALTER TABLE card ADD COLUMN updated_at TIMESTAMP;
 
 -- Create card_transaction table
 CREATE TABLE card_transaction (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id BIGINT IDENTITY PRIMARY KEY,
     card_id BIGINT NOT NULL,
     transaction_type VARCHAR(20) NOT NULL,
     amount DECIMAL(18,2) NOT NULL,

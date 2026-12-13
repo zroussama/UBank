@@ -1,3 +1,6 @@
+<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/6a0a0aed-acb7-4e78-9f83-1d91d732de64" />
+
+
 # UBank
 UBank  -  A modular banking solution combining legacy COBOL batch/online components with a Spring Boot microservice layer. The backend exposes secure REST endpoints for account operations, transactions, ledger updates, and reporting.
 

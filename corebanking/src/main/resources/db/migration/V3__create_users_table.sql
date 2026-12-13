@@ -15,8 +15,3 @@ CREATE TABLE users (
 
 CREATE INDEX idx_users_email ON users(email);
 CREATE INDEX idx_users_role ON users(role);
-
--- Insert default admin user (password: admin123)
--- BCrypt hash for 'admin123'
-INSERT INTO users (email, password, first_name, last_name, role, enabled)
-VALUES ('admin@credify.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Admin', 'User', 'ADMIN', TRUE);

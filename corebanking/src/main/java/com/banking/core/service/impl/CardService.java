@@ -5,7 +5,6 @@ import com.banking.core.dto.CardLimitUpdateDto;
 import com.banking.core.entity.*;
 import com.banking.core.repository.AccountRepository;
 import com.banking.core.repository.CardRepository;
-import com.banking.core.repository.CardTransactionRepository;
 import com.banking.core.service.ICardService;
 import com.banking.core.service.IRevenueService;
 import lombok.RequiredArgsConstructor;
@@ -15,9 +14,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.security.SecureRandom;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Random;
 
 @Service
 @RequiredArgsConstructor
@@ -26,10 +25,10 @@ public class CardService implements ICardService {
 
     private final CardRepository cardRepository;
     private final AccountRepository accountRepository;
-    private final CardTransactionRepository cardTransactionRepository;
     private final PasswordEncoder passwordEncoder;
     private final IRevenueService revenueService;
     private final AuditService auditService;
+    private final SecureRandom random = new SecureRandom();
 
     @Override
     @Transactional
@@ -214,7 +213,6 @@ public class CardService implements ICardService {
         if (type.toString().contains("PREMIUM"))
             prefix = "5"; // Mastercard
 
-        Random random = new Random();
         StringBuilder sb = new StringBuilder(prefix);
         for (int i = 0; i < 15; i++) {
             sb.append(random.nextInt(10));
@@ -223,6 +221,6 @@ public class CardService implements ICardService {
     }
 
     private String generateCVV() {
-        return String.format("%03d", new Random().nextInt(1000));
+        return String.format("%03d", random.nextInt(1000));
     }
 }

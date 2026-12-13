@@ -68,7 +68,7 @@ class SavingsAdminControllerTest {
         ResponseEntity<String> response = savingsAdminController.postInterestToAllAccounts();
 
         // Assert
-        assertEquals(200, response.getStatusCodeValue());
+        assertEquals(200, response.getStatusCode().value());
         verify(interestService).postInterestToAllAccounts();
     }
 }

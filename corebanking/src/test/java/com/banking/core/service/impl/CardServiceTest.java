@@ -36,6 +36,9 @@ class CardServiceTest {
     @Mock
     private IRevenueService revenueService;
 
+    @Mock
+    private AuditService auditService;
+
     @InjectMocks
     private CardService cardService;
 

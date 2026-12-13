@@ -65,7 +65,7 @@ class SavingsControllerTest {
 
         // Assert
         assertNotNull(response.getBody());
-        assertEquals(200, response.getStatusCodeValue());
+        assertEquals(200, response.getStatusCode().value());
         verify(savingsService).createSavingsAccount(eq(1L), any(SavingsAccountDto.class));
     }
 
@@ -83,7 +83,7 @@ class SavingsControllerTest {
         ResponseEntity<SavingsAccount> response = savingsController.deposit(1L, dto);
 
         // Assert
-        assertEquals(200, response.getStatusCodeValue());
+        assertEquals(200, response.getStatusCode().value());
         verify(savingsService).deposit(1L, dto.getAmount(), dto.getNotes());
     }
 
@@ -101,7 +101,7 @@ class SavingsControllerTest {
         ResponseEntity<SavingsAccount> response = savingsController.withdraw(1L, dto);
 
         // Assert
-        assertEquals(200, response.getStatusCodeValue());
+        assertEquals(200, response.getStatusCode().value());
         verify(savingsService).withdraw(1L, dto.getAmount(), dto.getNotes());
     }
 

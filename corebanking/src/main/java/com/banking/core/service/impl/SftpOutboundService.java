@@ -1,7 +1,6 @@
 package com.banking.core.service.impl;
 
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.MessageChannel;
@@ -12,12 +11,15 @@ import org.springframework.stereotype.Service;
 @Slf4j
 public class SftpOutboundService {
 
-    @Autowired
-    @Qualifier("sftpOutboundChannel")
-    private MessageChannel sftpOutboundChannel;
+    private final MessageChannel sftpOutboundChannel;
+    private final MessageArchiveService archiveService;
 
-    @Autowired
-    private MessageArchiveService archiveService;
+    public SftpOutboundService(
+            @Qualifier("sftpOutboundChannel") MessageChannel sftpOutboundChannel,
+            MessageArchiveService archiveService) {
+        this.sftpOutboundChannel = sftpOutboundChannel;
+        this.archiveService = archiveService;
+    }
 
     public void sendFile(String xmlContent, String messageType) {
         log.info("Sending {} to SFTP...", messageType);

@@ -1,5 +1,6 @@
 package com.banking.core.controller;
 
+import com.banking.core.dto.BankBranchRequestDto;
 import com.banking.core.entity.BankBranch;
 import com.banking.core.service.IBankBranchService;
 import lombok.RequiredArgsConstructor;
@@ -15,7 +16,7 @@ public class BankBranchController {
     private final IBankBranchService bankBranchService;
 
     @PostMapping
-    public BankBranch createBranch(@RequestBody BankBranch branch) {
+    public BankBranch createBranch(@RequestBody BankBranchRequestDto branch) {
         return bankBranchService.createBranch(branch.getName(), branch.getAddress());
     }
 

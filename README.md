@@ -1,4 +1,4 @@
-<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/6a0a0aed-acb7-4e78-9f83-1d91d732de64" />
+<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/e92cf786-603f-4b1d-9d1e-fd13f3e04457" />
 
 
 # UBank

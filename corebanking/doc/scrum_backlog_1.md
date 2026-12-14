@@ -88,4 +88,4 @@
 
 ---
 
-**Last Updated:** November 24, 2024
+**Last Updated:** November 12, 2026

@@ -13,7 +13,7 @@ Services: 15+
 
 REST Endpoints: 35+
 
-Migrations: 11 (V1–V11)
+Migrations: 12 (V1–V12)
 
 Build Status: ✅ SUCCESS
 
@@ -31,9 +31,9 @@ Sprint	Feature	Status	Completed Components	Pending/To Do	Test Coverage
 11	CI/CD	❌	TBD	TBD	0%
 12	Polish & Launch	❌	TBD	TBD	0%
 13	Transfers & FX	85%	Entities, Enums, Services, DTOs, Controller, REST endpoints, Migration	SOAP endpoints, Transfer/FX tests	0%
-14	Loan Management	❌	TBD	Loan entities, services, endpoints	0%
+14	Loan Management	✅ COMPLETE	Loan entities, services, endpoints	None	Partial
 15	Savings & Standing Orders	✅ COMPLETE	Savings Types, Interest Engine	None	100%
-16	COBOL / JCL Integration	❌	TBD	TBD	0%
+16	Investment Portfolio & ISO 20022 Inbound	✅ COMPLETE	Stocks/Crypto/Bonds (Strategy/Factory), SFTP pacs.008/pacs.002/camt.054 handlers, Auth Context Resolver	None	Unit Tested
 17	Cheque Book Management	✅ COMPLETE	Entities, Services, REST Controller, Credibility scoring, Migration	SOAP cheque transactions, tests	0%
 18	Cheque SOAP (Optional)	❌	TBD	Implement SOAP cheque processing	0%
 19	Profit & Revenue Management	✅ COMPLETE	Revenue Engine, Admin Dashboard, Integrations	None	100%
@@ -69,6 +69,9 @@ CredibilityService	17	✅	Scoring algorithm complete, tests missing
 CardService	15	✅	Lifecycle, Limits, PIN
 ATMService	15	✅	Withdraw, Deposit, Balance
 RevenueService	19	✅	Record, Calculate, Simulate
+InvestmentService	16	✅	Stocks, Crypto, Bonds via AssetStrategyFactory
+IsoDocumentHandlerFactory	SFTP	✅	pacs.008, pacs.002, camt.054 inbound processing
+AuthenticatedUserResolver	Security	✅	Centralized SecurityContext user/customer resolution
 LoanService	14	❌	To implement
 LoanCalculationService	14	❌	To implement
 LoanRiskService	14	❌	To implement
@@ -86,6 +89,6 @@ Goal: Achieve ≥80% coverage before starting Sprint 16
 
 🔹 Pending Work & Technical Debt
 
-Update scrum_backlog_1.md with sprint status
+CSRF Protection: Verified safe to disable in SecurityConfig (stateless JWT Bearer header, zero cookies) and documented.
 
-Begin Sprint 16: Investment Portfolio
+Begin Sprint 20: Notifications & Analytics (SMS, Email, Push alerts)

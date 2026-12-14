@@ -6,5 +6,6 @@ public enum TransactionCategory {
     TRANSFER,
     FEE,
     INTEREST,
-    REFUND
+    REFUND,
+    INVESTMENT
 }

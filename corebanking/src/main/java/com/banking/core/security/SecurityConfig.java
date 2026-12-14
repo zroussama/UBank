@@ -22,9 +22,17 @@ public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
+    /**
+     * Configures stateless JWT security for REST and SOAP endpoints.
+     *
+     * <p>CSRF protection is intentionally disabled because authentication is strictly stateless
+     * ({@link SessionCreationPolicy#STATELESS}) and relies exclusively on the {@code Authorization: Bearer}
+     * header parsed by {@link JwtAuthenticationFilter}, with no session or authentication cookies.
+     */
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
+                // Safe to disable CSRF: stateless JWT Bearer-header auth without session/auth cookies.
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth

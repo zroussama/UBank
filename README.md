@@ -895,3 +895,19 @@ graph TD
 
 ### Loan Types: CONSUMER, AUTO, BUSINESS, MORTGAGE, CONSTRUCTION, EDUCATION, DEBT_CONSOLIDATION
 ### Rates: 4-14% (risk-adjusted)
+
+---
+
+### 📈 Investment Portfolio API (Sprint 16 — Stocks, Crypto, Bonds)
+
+| Method | Endpoint | Description | Roles |
+|--------|----------|-------------|-------|
+| POST | `/api/v1/investments/portfolios` | Create investment portfolio linked to funding account | USER, CUSTOMER |
+| GET | `/api/v1/investments/portfolios/my` | List authenticated customer portfolios | USER, CUSTOMER |
+| GET | `/api/v1/investments/portfolios/{portfolioId}` | Portfolio valuation, PnL & annual bond yield summary | USER, CUSTOMER |
+| POST | `/api/v1/investments/portfolios/{portfolioId}/buy` | Buy `STOCK`, `CRYPTO`, or `BOND` | USER, CUSTOMER |
+| POST | `/api/v1/investments/portfolios/{portfolioId}/sell` | Sell `STOCK`, `CRYPTO`, or `BOND` | USER, CUSTOMER |
+| GET | `/api/v1/investments/portfolios/{portfolioId}/orders` | View order execution history | USER, CUSTOMER |
+
+#### Security Note (CSRF)
+- `SecurityConfig` uses strictly stateless JWT authentication (`SessionCreationPolicy.STATELESS`) via the `Authorization: Bearer` header (`JwtAuthenticationFilter`), with no session or authentication cookies, making CSRF disabling safe and documented.

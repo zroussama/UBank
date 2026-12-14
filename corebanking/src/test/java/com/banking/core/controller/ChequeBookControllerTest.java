@@ -3,6 +3,8 @@ package com.banking.core.controller;
 import com.banking.core.config.TestSecurityConfig;
 import com.banking.core.dto.ChequeBookRequestDto;
 import com.banking.core.entity.*;
+import com.banking.core.security.IAuthenticatedUserResolver;
+import com.banking.core.security.JwtTokenProvider;
 import com.banking.core.service.IAccountService;
 import com.banking.core.service.IChequeBookService;
 import com.banking.core.service.ICredibilityService;
@@ -50,6 +52,12 @@ class ChequeBookControllerTest {
         @MockitoBean
         private IAccountService accountService;
 
+        @MockitoBean
+        private IAuthenticatedUserResolver authenticatedUserResolver;
+
+        @MockitoBean
+        private JwtTokenProvider jwtTokenProvider;
+
         @Test
         @WithMockUser(roles = "USER")
         @DisplayName("Request cheque book - returns success")
@@ -89,6 +97,7 @@ class ChequeBookControllerTest {
                                 .processedAt(OffsetDateTime.now())
                                 .build();
 
+                when(authenticatedUserResolver.getCurrentUsername(any())).thenReturn("admin");
                 when(chequeBookService.processRequest(eq(1L), eq(true), anyString(), isNull()))
                                 .thenReturn(processed);
 

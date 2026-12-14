@@ -5,6 +5,7 @@ import com.banking.core.dto.LoanRepaymentDto;
 import com.banking.core.entity.Loan;
 import com.banking.core.entity.LoanApplication;
 import com.banking.core.entity.LoanSchedule;
+import com.banking.core.security.IAuthenticatedUserResolver;
 import com.banking.core.service.ILoanApplicationService;
 import com.banking.core.service.ILoanService;
 import lombok.RequiredArgsConstructor;
@@ -29,6 +30,7 @@ public class LoanController {
 
     private final ILoanService loanService;
     private final ILoanApplicationService applicationService;
+    private final IAuthenticatedUserResolver authenticatedUserResolver;
 
     /**
      * Apply for a new loan
@@ -41,8 +43,7 @@ public class LoanController {
 
         log.info("Loan application request from user: {}", authentication.getName());
 
-        // TODO: Get customerId from authentication/security context
-        Long customerId = 1L; // Placeholder
+        Long customerId = authenticatedUserResolver.getCurrentCustomerId(authentication);
 
         LoanApplication application = applicationService.submitApplication(customerId, applicationDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(application);
@@ -56,7 +57,7 @@ public class LoanController {
     public ResponseEntity<List<Loan>> getMyLoans(Authentication authentication) {
         log.info("Get loans request from user: {}", authentication.getName());
 
-        Long customerId = 1L; // Placeholder
+        Long customerId = authenticatedUserResolver.getCurrentCustomerId(authentication);
         List<Loan> loans = loanService.getCustomerLoans(customerId);
         return ResponseEntity.ok(loans);
     }
@@ -69,7 +70,7 @@ public class LoanController {
     public ResponseEntity<List<Loan>> getMyActiveLoans(Authentication authentication) {
         log.info("Get active loans request from user: {}", authentication.getName());
 
-        Long customerId = 1L; // Placeholder
+        Long customerId = authenticatedUserResolver.getCurrentCustomerId(authentication);
         List<Loan> loans = loanService.getActiveLoans(customerId);
         return ResponseEntity.ok(loans);
     }
@@ -158,7 +159,7 @@ public class LoanController {
     public ResponseEntity<List<LoanApplication>> getMyApplications(Authentication authentication) {
         log.info("Get applications request from user: {}", authentication.getName());
 
-        Long customerId = 1L; // Placeholder
+        Long customerId = authenticatedUserResolver.getCurrentCustomerId(authentication);
         List<LoanApplication> applications = applicationService.getCustomerApplications(customerId);
         return ResponseEntity.ok(applications);
     }

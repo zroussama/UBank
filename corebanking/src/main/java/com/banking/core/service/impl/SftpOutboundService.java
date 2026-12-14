@@ -28,15 +28,22 @@ public class SftpOutboundService {
                 .setHeader("messageType", messageType)
                 .build();
 
-        boolean sent = sftpOutboundChannel.send(message, 5000);
+        boolean sent = false;
+        RuntimeException failure = null;
+        try {
+            sent = sftpOutboundChannel.send(message, 5000);
+        } catch (RuntimeException e) {
+            failure = e;
+        }
 
         if (sent) {
             log.info("Successfully sent {} to SFTP", messageType);
             archiveService.archiveMessage(xmlContent, messageType, "OUTBOUND", "SENT");
-        } else {
-            log.error("Failed to send {} to SFTP", messageType);
-            archiveService.archiveMessage(xmlContent, messageType, "OUTBOUND", "FAILED");
-            throw new RuntimeException("Failed to send message to SFTP");
+            return;
         }
+
+        log.error("Failed to send {} to SFTP", messageType, failure);
+        archiveService.archiveMessage(xmlContent, messageType, "OUTBOUND", "FAILED");
+        throw new RuntimeException("Failed to send message to SFTP", failure);
     }
 }

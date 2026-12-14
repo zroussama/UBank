@@ -5,12 +5,14 @@ import com.banking.core.dto.ChequeBookResponseDto;
 import com.banking.core.dto.CredibilityScoreDto;
 import com.banking.core.entity.Account;
 import com.banking.core.entity.ChequeBookRequest;
+import com.banking.core.security.IAuthenticatedUserResolver;
 import com.banking.core.service.IAccountService;
 import com.banking.core.service.IChequeBookService;
 import com.banking.core.service.ICredibilityService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,6 +26,7 @@ public class ChequeBookController {
     private final IChequeBookService chequeBookService;
     private final ICredibilityService credibilityService;
     private final IAccountService accountService;
+    private final IAuthenticatedUserResolver authenticatedUserResolver;
 
     @PostMapping("/request")
     @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
@@ -46,10 +49,10 @@ public class ChequeBookController {
     public ResponseEntity<ChequeBookResponseDto> processRequest(
             @RequestParam Long requestId,
             @RequestParam boolean approve,
-            @RequestParam(required = false) String rejectionReason) {
+            @RequestParam(required = false) String rejectionReason,
+            Authentication authentication) {
 
-        // Get current user (in production, extract from SecurityContext)
-        String processedBy = "admin"; // TODO: Get from SecurityContext
+        String processedBy = authenticatedUserResolver.getCurrentUsername(authentication);
 
         ChequeBookRequest processed = chequeBookService.processRequest(
                 requestId, approve, processedBy, rejectionReason);

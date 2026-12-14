@@ -7,6 +7,7 @@ import com.banking.core.entity.LoanSchedule;
 import com.banking.core.entity.LoanStatus;
 import com.banking.core.repository.LoanRepository;
 import com.banking.core.repository.LoanScheduleRepository;
+import com.banking.core.security.IAuthenticatedUserResolver;
 import com.banking.core.service.ILoanApplicationService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -33,6 +34,7 @@ public class LoanAdminController {
     private final ILoanApplicationService applicationService;
     private final LoanRepository loanRepository;
     private final LoanScheduleRepository scheduleRepository;
+    private final IAuthenticatedUserResolver authenticatedUserResolver;
 
     /**
      * Get all pending loan applications
@@ -58,8 +60,7 @@ public class LoanAdminController {
 
         log.info("Process application request for: {}, by: {}", applicationId, authentication.getName());
 
-        // TODO: Get userId from authentication
-        Long processedBy = 1L; // Placeholder
+        Long processedBy = authenticatedUserResolver.getCurrentUserId(authentication);
 
         approvalDto.setApplicationId(applicationId);
         LoanApplication application = applicationService.processApplication(approvalDto, processedBy);

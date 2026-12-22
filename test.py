@@ -1,5 +1,0 @@
-https://youtube.com/shorts/rQbfkqRwrGo?si=sHtSgo8seTUHxL3S🚀 Help students find their PFE 2027! 🎓
-
-Companies, recruiters & professionals, let’s connect talent with opportunities. Repost to spread the word!
-
-#PFE2027 #StagePFE #Tunisieاللهم اهدِ بالنا، واجعل كل موقف صعب يمر علينا برداً وسلاماً، واكتب لنا الخير حيث كان، واربط على قلوبنا بالرضا يا أرحم الراحمينIngénieur en Architecture Logicielle, avec un double parcours en développement et BI, je vous invite à découvrir mon parcours autrement qu’à travers un CV : une expérience inspirée de Windows XP, entre nostalgie et ingénierie, où chaque fenêtre raconte une partie de mon univers. Bienvenue sur mon portfolio : https://ohzed.netlify.app et peut-être qu’au détour d’un clic, vous trouverez le profil que vous recherchez.las grutas de tolantongo hidalgo mexicoTalking to you is becoming a little too addictiveGünaydın başımın tacıDoudoune imperméable taille 3 - Livraison 8dt تلبس بالهناء 💯 صحة وفرحة 
